@@ -52,6 +52,7 @@ export default {
   contactSubmit: 'XABAR YUBORISH',
   contactNamePlaceholder: 'Ismingizni kiriting*',
   contactPhonePlaceholder: 'Telefon raqamingizni kiriting*',
+  contactEmailPlaceholder: 'Email manzilingizni kiriting*',
   contactMessagePlaceholder: 'Xabaringizni kiriting',
   contactAddressTitle: 'Ishlab chiqarish manzili:',
   contactAddress: 'Toshkent sh., Olmazor tumani, «Miskin» mahallasi.',

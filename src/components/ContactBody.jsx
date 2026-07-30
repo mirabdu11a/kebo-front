@@ -26,8 +26,7 @@ export default function ContactBody() {
 
                 <div className="col-md-12 input-block">
                   <p>EMAIL:</p>
-                  {/* TODO(i18n): bu maydonning placeholder matniga mos kalit ru.js da yo'q — Task 3 review kerak, Task 8 report ga qarang. */}
-                  <input type="text"  placeholder='Введите ваш email*'/>
+                  <input type="text"  placeholder={t('contactEmailPlaceholder')}/>
                 </div>
 
                 <div className="col-md-12 input-block">

@@ -52,6 +52,7 @@ export default {
   contactSubmit: '发送留言',
   contactNamePlaceholder: '请输入您的姓名*',
   contactPhonePlaceholder: '请输入您的电话号码*',
+  contactEmailPlaceholder: '请输入您的电子邮箱*',
   contactMessagePlaceholder: '请输入您的留言',
   contactAddressTitle: '生产地址：',
   contactAddress: '塔什干市，奥尔马佐尔区，“Miskin” 社区。',

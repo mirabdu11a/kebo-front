@@ -65,6 +65,7 @@ export default {
   contactSubmit: 'ОТПРАВИТЬ СООБЩЕНИЕ',
   contactNamePlaceholder: 'Введите ваше имя*',
   contactPhonePlaceholder: 'Введите ваш номер телефона*',
+  contactEmailPlaceholder: 'Введите ваш email*',
   contactMessagePlaceholder: 'Введите ваше сообщение',
   contactAddressTitle: 'Адрес производства:',
   contactAddress: 'г. Ташкент, Алмазарский район, махалля «Мискин».',

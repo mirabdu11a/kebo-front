@@ -52,6 +52,7 @@ export default {
   contactSubmit: 'SEND MESSAGE',
   contactNamePlaceholder: 'Enter your name*',
   contactPhonePlaceholder: 'Enter your phone number*',
+  contactEmailPlaceholder: 'Enter your email*',
   contactMessagePlaceholder: 'Enter your message',
   contactAddressTitle: 'Production address:',
   contactAddress: 'Tashkent, Olmazor district, “Miskin” mahalla.',
