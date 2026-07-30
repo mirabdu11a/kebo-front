@@ -1,38 +1,68 @@
-import React from 'react'
-
-const categories = [
-  { id: 1, title: 'Силиконы', image: '/images/categories/silicone.png' },
-  { id: 2, title: 'Герметики', image: '/images/categories/germetik.png' },
-  { id: 3, title: 'Монтажные клеи', image: '/images/categories/montaj-klei.png' },
-  { id: 4, title: 'Плиточные клеи', image: '/images/categories/plitka-klei.png' },
-  { id: 5, title: 'Жидкий Фум', image: '/images/categories/jidkiy-fum.png' },
-  { id: 6, title: 'Аэрозольные краски', image: '/images/categories/aerozol.png' },
-  { id: 7, title: 'Монтажные пены', image: '/images/categories/pena.png' },
-  { id: 8, title: 'Смазочные материалы', image: '/images/categories/smazka.png' },
-  { id: 9, title: 'Очистители', image: '/images/categories/ochistiteli.png' },
-  { id: 10, title: 'Инструменты', image: '/images/categories/instrumenti.png' },
-]
+import { useTranslation } from 'react-i18next'
+import { useApi } from '../hooks/useApi'
+import { fetchCategories } from '../api/endpoints'
+import { useLanguage } from '../context/LanguageContext'
+import { pickLocale } from '../utils/locale'
+import { mediaUrl } from '../api/client'
+import CategoryImage from './CategoryImage'
 
 export default function Category() {
+  const { t } = useTranslation()
+  const { language } = useLanguage()
+  const { data, loading, error } = useApi(fetchCategories)
+
+  if (loading) {
+    return (
+      <section className='Category'>
+        <div className="container">
+          <div className="row">
+            <h2 className="section-title">{t('categoriesTitle')}</h2>
+            <div className="category-grid" data-testid="category-skeleton">
+              {Array.from({ length: 10 }, (_, i) => (
+                <div className="category-card category-card--skeleton" key={i} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section className='Category'>
+        <div className="container">
+          <div className="row">
+            <h2 className="section-title">{t('categoriesTitle')}</h2>
+            <p className="section-error">{t('stateError')}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  // Bo'sh ro'yxatda butun bo'lim yashiriladi — bo'sh sarlavha yaxshi ko'rinmaydi
+  if (!data || data.length === 0) return null
+
   return (
     <section className='Category'>
       <div className="container">
         <div className="row">
-          <h2 className="section-title">
-            Категории
-          </h2>
+          <h2 className="section-title">{t('categoriesTitle')}</h2>
 
           <div className="category-grid">
-            {categories.map((item) => (
-              <div className="category-card" key={item.id}>
-                <div className="category-card__image">
-                  <img src={item.image} alt={item.title} />
+            {data.map((item) => {
+              const name = pickLocale(item, language, 'name')
+              return (
+                <div className="category-card" key={item.id}>
+                  <div className="category-card__image">
+                    <CategoryImage src={mediaUrl(item.image)} alt={name} id={item.id} />
+                  </div>
+                  <p className="category-card__title">{name}</p>
                 </div>
-                <p className="category-card__title">{item.title}</p>
-              </div>
-            ))}
+              )
+            })}
           </div>
-
         </div>
       </div>
     </section>
