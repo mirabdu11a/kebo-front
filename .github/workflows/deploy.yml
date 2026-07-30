@@ -1,0 +1,74 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  # Ketma-ket pushlarda eski deploy bekor qilinadi — serverga faqat oxirgisi tushadi
+  group: deploy-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Vite 8 Node >=22.12 talab qiladi. Serverda 22.8 bor va uni yangilash
+      # mumkin emas (o'sha hostda boshqa saytlar ham ishlaydi), shuning uchun
+      # build shu yerda bajariladi, serverga faqat tayyor fayllar yuboriladi.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12'
+          cache: npm
+
+      - name: Bog'liqliklar
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Build natijasini tekshirish
+        run: |
+          test -f dist/index.html || { echo "dist/index.html yo'q — build buzilgan"; exit 1; }
+          echo "dist mazmuni:"; ls -la dist
+
+      - name: SSH sozlash
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.KEBO_FRONT_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.KEBO_FRONT_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      # Serverdagi kalit `command="/usr/bin/rrsync /var/www/kebo-front/dist"`
+      # bilan cheklangan — bu kalit bilan boshqa hech qanday buyruq bajarib
+      # bo'lmaydi, faqat shu papkaga rsync.
+      - name: Serverga yuborish
+        run: |
+          rsync -az --delete --stats \
+            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" \
+            dist/ \
+            ${{ secrets.KEBO_FRONT_USER }}@${{ secrets.KEBO_FRONT_HOST }}:
+
+      - name: Sog'liq tekshiruvi
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://kebo-group.uz/)
+          echo "https://kebo-group.uz/ -> $code"
+          [ "$code" = "200" ] || { echo "XATO: sayt javob bermayapti"; exit 1; }
+
+          # index.html haqiqatan yangilanganini tekshiramiz: sahifadagi JS
+          # asset nomi build natijasidagi nom bilan mos kelishi kerak
+          built=$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' dist/index.html | head -1)
+          live=$(curl -s --max-time 30 https://kebo-group.uz/ | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+          echo "build: $built"
+          echo "jonli: $live"
+          [ "$built" = "$live" ] || { echo "XATO: jonli saytda eski versiya"; exit 1; }
+          echo "✅ deploy tasdiqlandi"
+
+      - name: Tozalash
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

@@ -5,7 +5,7 @@ const categories = [
   { id: 2, title: 'Герметики', image: '/images/categories/germetik.png' },
   { id: 3, title: 'Монтажные клеи', image: '/images/categories/montaj-klei.png' },
   { id: 4, title: 'Плиточные клеи', image: '/images/categories/plitka-klei.png' },
-  { id: 5, title: 'Жидкий Фун', image: '/images/categories/jidkiy-fun.png' },
+  { id: 5, title: 'Жидкий Фум', image: '/images/categories/jidkiy-fum.png' },
   { id: 6, title: 'Аэрозольные краски', image: '/images/categories/aerozol.png' },
   { id: 7, title: 'Монтажные пены', image: '/images/categories/pena.png' },
   { id: 8, title: 'Смазочные материалы', image: '/images/categories/smazka.png' },
