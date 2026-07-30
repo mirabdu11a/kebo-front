@@ -1292,6 +1292,17 @@ $text-muted: #6b7280;
   }
 }
 
+// Mahsulot kartalari (CatalogSection va HomeProductsSection) rasm bo'lmasa
+// shu klasslarni ishlatadi — category-card'ga bog'liq bo'lmagan holda
+// bir xil %media-tile-placeholder ko'rinishini oladi.
+.ProductCard__placeholder {
+  @extend %media-tile-placeholder;
+}
+
+.product-img__placeholder {
+  @extend %media-tile-placeholder;
+}
+
 .section-error {
   padding: 24px 0;
   color: #9a9a9a;
