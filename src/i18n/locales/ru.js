@@ -24,7 +24,7 @@ export default {
 
   // HomeAbout / AboutBody
   aboutSectionTitle: 'О нашей компании',
-  aboutBrand: 'КЕВО',
+  aboutBrand: 'KEBO',
   aboutIntro: '«Кебо Узбекистан» — это магазин, специализирующийся на строительной химии, где вы найдете широкий ассортимент качественных материалов.',
   aboutMore: 'Подробнее',
   aboutValuesTitle: 'ЦЕННОСТИ НАШЕГО БРЕНДА',
