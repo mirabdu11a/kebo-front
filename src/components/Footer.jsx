@@ -1,8 +1,10 @@
 import React from 'react'
 import logo from '../assets/logo.svg'
 import { NavLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 export default function Footer() {
+  const { t } = useTranslation()
   return (
     <footer className='Footer'>
       <div className="container">
@@ -75,24 +77,24 @@ export default function Footer() {
           </div>
 
           <div className="col-md-3 block2">
-            <h3>Карта сайта</h3>
+            <h3>{t('footerSitemap')}</h3>
             <ul>
-              <li><NavLink to='/about'>О компании</NavLink></li>
-              <li><NavLink to='/products'>Каталог</NavLink></li>
-              <li><NavLink to='/contact'>Контакты</NavLink></li>
+              <li><NavLink to='/about'>{t('navAbout')}</NavLink></li>
+              <li><NavLink to='/products'>{t('navCatalog')}</NavLink></li>
+              <li><NavLink to='/contact'>{t('navContacts')}</NavLink></li>
             </ul>
           </div>
 
           <div className="col-md-3 block2">
-            <h3>Карта сайта</h3>
+            <h3>{t('footerSitemap')}</h3>
             <div>
-              Адрес : <br />
-              г. Ташкент, Алмазарский район, махалля «Мискин».
+              {t('footerAddress')} <br />
+              {t('contactAddress')}
 
 
             </div>
             <div>
-              Телефон:
+              {t('footerPhone')}
               <br /> +998 97 755 99 69
               <br /> +998 98 812 35 55
 
@@ -106,7 +108,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© KEBO 2026. Все права защищены.</p>
+          <p>{t('footerCopyright')}</p>
         </div>
       </div>
     </footer>

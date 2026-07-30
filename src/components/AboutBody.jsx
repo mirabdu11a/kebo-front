@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import img1 from '../assets/images/about1.png'
 import img2 from '../assets/images/about2.png'
 import img3 from '../assets/images/about3.png'
@@ -6,13 +7,14 @@ import img4 from '../assets/images/about4.png'
 import img5 from '../assets/images/about5.png'
 
 export default function AboutBody() {
+  const { t } = useTranslation()
   return (
     <section className='AboutBody'>
       <div className="container">
         <div className="row">
           <div className="col-md-6">
-            <h3>КЕВО</h3>
-            <p>«Кебо Узбекистан» — это магазин, специализирующийся на строительной химии, где вы найдете широкий ассортимент герметиков, клеев, ПВА и других материалов, необходимых для ремонтных и отделочных работ. В магазине представлены товары для керамической плитки, сантехники, монтажа, герметизации швов и других задач, подходящие как для профессионального, так и для домашнего использования. </p>
+            <h3>{t('aboutBrand')}</h3>
+            <p>{t('aboutIntro')}</p>
           </div>
 
           <div className="col-md-6">
@@ -27,16 +29,16 @@ export default function AboutBody() {
           </div>
 
           <div className="col-md-6">
-            <h3>ЦЕННОСТИ НАШЕГО БРЕНДА</h3>
-            <p>Каждый продукт KEBO — это символ качества, прочности и профессионализма. Мы предлагаем клиентам не просто товар, а доверие и долгосрочное партнёрство.</p>
+            <h3>{t('aboutValuesTitle')}</h3>
+            <p>{t('aboutValuesText')}</p>
           </div>
 
         </div>
 
         <div className="row">
           <div className="col-md-6">
-            <h3>ШИРОКАЯ ГЕОГРАФИЯ ДОСТАВКИ</h3>
-            <p>Продукция KEBO доставляется по всей республике — от крупных строительных баз до небольших магазинов, обеспечивая доступность наших материалов для каждого мастера.</p>
+            <h3>{t('aboutGeoTitle')}</h3>
+            <p>{t('aboutGeoText')}</p>
           </div>
 
           <div className="col-md-6">
@@ -51,16 +53,16 @@ export default function AboutBody() {
           </div>
 
           <div className="col-md-6">
-            <h3>СЕРВИС И СОПРОВОЖДЕНИЕ</h3>
-            <p>Наша команда всегда рядом — от консультации до доставки. Оперативность и клиентоориентированность — часть философии бренда KEBO.</p>
+            <h3>{t('aboutServiceTitle')}</h3>
+            <p>{t('aboutServiceText')}</p>
           </div>
 
         </div>
 
         <div className="row">
           <div className="col-md-6">
-            <h3>НАША КОМАНДА</h3>
-            <p>За брендом KEBO стоят профессионалы, преданные своему делу. Мы открыты к сотрудничеству и всегда готовы ответить на ваши вопросы.</p>
+            <h3>{t('aboutTeamTitle')}</h3>
+            <p>{t('aboutTeamText')}</p>
           </div>
 
           <div className="col-md-6">

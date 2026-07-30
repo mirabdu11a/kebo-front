@@ -1,40 +1,43 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 
 export default function ContactBody() {
+  const { t } = useTranslation()
   return (
     <section className='ContactBody'>
       <div className="container">
-        <h2>Контакты</h2>
+        <h2>{t('contactsTitle')}</h2>
         <div className="row">
           <div className="col-md-7">
             <form action="">
               <div className="row">
 
-                <h3>СВЯЖИТЕСЬ С НАМИ</h3>
+                <h3>{t('contactFormTitle')}</h3>
 
                 <div className="col-md-6 input-block">
-                  <p>ИМЯ:</p>
-                  <input type="text"  placeholder='Введите ваше имя*'/>
+                  <p>{t('contactName')}</p>
+                  <input type="text"  placeholder={t('contactNamePlaceholder')}/>
                 </div>
 
                 <div className="col-md-6 input-block">
-                  <p>НОМЕР ТЕЛЕФОНА:</p>
-                  <input type="text"  placeholder='Введите ваш номер телефона*'/>
+                  <p>{t('contactPhone')}</p>
+                  <input type="text"  placeholder={t('contactPhonePlaceholder')}/>
                 </div>
 
                 <div className="col-md-12 input-block">
                   <p>EMAIL:</p>
+                  {/* TODO(i18n): bu maydonning placeholder matniga mos kalit ru.js da yo'q — Task 3 review kerak, Task 8 report ga qarang. */}
                   <input type="text"  placeholder='Введите ваш email*'/>
                 </div>
 
                 <div className="col-md-12 input-block">
-                  <p>ВАШЕ СООБЩЕНИЕ:</p>
-                  <textarea name="" id="" placeholder='(пустое поле для текста)'></textarea>
+                  <p>{t('contactMessage')}</p>
+                  <textarea name="" id="" placeholder={t('contactMessagePlaceholder')}></textarea>
                 </div>
 
                 <div className="col-12">
                   <button type='submit'>
-                     ОТПРАВИТЬ СООБЩЕНИЕ
+                     {t('contactSubmit')}
                   </button>
                 </div>
               </div>
@@ -42,21 +45,21 @@ export default function ContactBody() {
           </div>
           <div className="col-md-5 info-blocks">
             <div className="info-blocks__card">
-              <h3>Адрес производства: </h3>
-              <p>г. Ташкент, Алмазарский район, махалля «Мискин».</p>
+              <h3>{t('contactAddressTitle')} </h3>
+              <p>{t('contactAddress')}</p>
 
             </div>
 
             <div className="info-blocks__card">
-              <h3>КОНТАКТЫ </h3>
+              <h3>{t('contactBlockTitle')} </h3>
               <div className='card-body'>
-                <p>Телефон:  +998 97 755 99 69</p>
-                <p>Телефон:  +998 98 812 35 55</p>
+                <p>{t('footerPhone')}  +998 97 755 99 69</p>
+                <p>{t('footerPhone')}  +998 98 812 35 55</p>
               </div>
             </div>
 
             <div className="info-blocks__card">
-              <h3>Социальные сети</h3>
+              <h3>{t('contactSocial')}</h3>
               <ul>
                 <li><a href="https://t.me/kebo_group" target='_blank'><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="48" height="48" rx="24" fill="#DEE1E3"/>

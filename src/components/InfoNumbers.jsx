@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 // Har bir sonni animatsiya qilish uchun alohida komponent
 function CountUpNumber({ target, duration = 1500 }) {
@@ -51,6 +52,7 @@ function CountUpNumber({ target, duration = 1500 }) {
 }
 
 export default function InfoNumbers() {
+  const { t } = useTranslation()
   return (
     <section className='InfoNumbers'>
       <div className="container">
@@ -58,22 +60,22 @@ export default function InfoNumbers() {
 
           <div className="col-md-3 info-block">
             <CountUpNumber target="150+" />
-            <p>Виды продукции</p>
+            <p>{t('statProducts')}</p>
           </div>
 
           <div className="col-md-3 info-block">
             <CountUpNumber target="25+" />
-            <p>Категорий продукции</p>
+            <p>{t('statCategories')}</p>
           </div>
 
           <div className="col-md-3 info-block">
             <CountUpNumber target="150+" />
-            <p>Партнёров</p>
+            <p>{t('statPartners')}</p>
           </div>
 
           <div className="col-md-3 info-block">
             <CountUpNumber target="10+" />
-            <p>Лет опыта</p>
+            <p>{t('statYears')}</p>
           </div>
         </div>
       </div>

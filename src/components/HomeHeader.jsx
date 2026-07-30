@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import img1 from '../assets/images/header1.jpg'
 import img2 from '../assets/images/header2.jpg'
 import img3 from '../assets/images/header3.jpg'
@@ -7,6 +8,7 @@ import img3 from '../assets/images/header3.jpg'
 const images = [img1, img2, img3]
 
 export default function HomeHeader() {
+  const { t } = useTranslation()
   const [current, setCurrent] = useState(0)
 
   useEffect(() => {
@@ -22,11 +24,11 @@ export default function HomeHeader() {
         <div className="row align-items-center">
           <div className="col-md-6">
             <div className='header-info'>
-              <h2>Создаем надежность в каждой детали строительства.</h2>
-              <p>KEBO — надежность, долговечность и качество для любых строительных и монтажных работ.</p>
+              <h2>{t('heroTitle')}</h2>
+              <p>{t('heroSubtitle')}</p>
               <div className='info-buttons'>
-                <button className='first-button'>продукты</button>
-                <button className='second-button'>Контакты</button>
+                <button className='first-button'>{t('heroProducts')}</button>
+                <button className='second-button'>{t('heroContacts')}</button>
               </div>
             </div>
           </div>

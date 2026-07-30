@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import avatar from '../assets/avatar.png'
 
 const reviewsData = [
@@ -8,7 +9,6 @@ const reviewsData = [
     username: '@paul_ramirez',
     rating: 4.9,
     avatar: avatar,
-    text: 'Использовали монтажную пену и силиконовые герметики KEBO на нескольких объектах. Продукция полностью оправдала ожидания: удобна в применении, устойчива к влаге и перепадам температуры. Качество соответствует профессиональным требованиям. Будем сотрудничать и дальше.'
   },
   {
     id: 2,
@@ -16,7 +16,6 @@ const reviewsData = [
     username: '@paul_ramirez',
     rating: 4.9,
     avatar: avatar,
-    text: 'Использовали монтажную пену и силиконовые герметики KEBO на нескольких объектах. Продукция полностью оправдала ожидания: удобна в применении, устойчива к влаге и перепадам температуры. Качество соответствует профессиональным требованиям. Будем сотрудничать и дальше.'
   },
   {
     id: 3,
@@ -24,7 +23,6 @@ const reviewsData = [
     username: '@paul_ramirez',
     rating: 4.9,
     avatar: avatar,
-    text: 'Использовали монтажную пену и силиконовые герметики KEBO на нескольких объектах. Продукция полностью оправдала ожидания: удобна в применении, устойчива к влаге и перепадам температуры. Качество соответствует профессиональным требованиям. Будем сотрудничать и дальше.'
   },
   {
     id: 4,
@@ -32,11 +30,11 @@ const reviewsData = [
     username: '@paul_ramirez',
     rating: 4.9,
     avatar: avatar,
-    text: 'Использовали монтажную пену и силиконовые герметики KEBO на нескольких объектах. Продукция полностью оправдала ожидания: удобна в применении, устойчива к влаге и перепадам температуры. Качество соответствует профессиональным требованиям. Будем сотрудничать и дальше.'
   },
 ]
 
 export default function Reviews() {
+  const { t } = useTranslation()
   const [itemsPerView, setItemsPerView] = useState(3)
   const [currentIndex, setCurrentIndex] = useState(0)
   const trackRef = useRef(null)
@@ -79,7 +77,7 @@ export default function Reviews() {
     <section className='Reviews'>
       <div className="container">
         <h2 className="section-title">
-          Отзывы
+          {t('reviewsTitle')}
         </h2>
 
         <div className="reviews-slider">
@@ -104,7 +102,7 @@ export default function Reviews() {
                       {review.rating} <span className="star">★</span>
                     </div>
                   </div>
-                  <p className="review-card__text">{review.text}</p>
+                  <p className="review-card__text">{t('reviewText')}</p>
                 </div>
               ))}
             </div>

@@ -1,32 +1,34 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import YandexMap from './YandexMap'
 
 export default function ContactSection() {
+  const { t } = useTranslation()
   return (
     <section className='ContactSection'>
       <div className="container">
-        <h2>Контакты</h2>
+        <h2>{t('contactsTitle')}</h2>
         <div className="row">
           <div className="col-md-4 blocks">
             <div className="contact-cards">
-              <h3>Адрес производства: </h3>
-              <p>г. Ташкент, Алмазарский район, махалля «Мискин».</p>
+              <h3>{t('contactAddressTitle')} </h3>
+              <p>{t('contactAddress')}</p>
             </div>
           </div>
 
           <div className="col-md-4 blocks">
             <div className="contact-cards">
-              <h3>КОНТАКТЫ </h3>
+              <h3>{t('contactBlockTitle')} </h3>
               <div className='card-body'>
-                <p>Телефон:  +998 97 755 99 69</p>
-                <p>Телефон:  +998 98 812 35 55</p>
+                <p>{t('footerPhone')}  +998 97 755 99 69</p>
+                <p>{t('footerPhone')}  +998 98 812 35 55</p>
               </div>
             </div>
           </div>
 
           <div className="col-md-4 blocks">
             <div className="contact-cards">
-              <h3>Социальные сети</h3>
+              <h3>{t('contactSocial')}</h3>
               <ul>
                 <li><a href="https://t.me/kebo_group" target='_blank'><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="48" height="48" rx="24" fill="#DEE1E3"/>
