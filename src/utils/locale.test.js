@@ -43,4 +43,9 @@ describe('pickLocale', () => {
     expect(pickLocale(p, 'uz', 'tizer')).toBe('Qisqacha')
     expect(pickLocale(p, 'en', 'tizer')).toBe('Кратко')
   })
+
+  it('ikkala fallback ham mavjud bo\'lsa ru en dan ustun turadi', () => {
+    const both = { name_ru: 'Силиконы', name_en: 'Silicones' }
+    expect(pickLocale(both, 'uz', 'name')).toBe('Силиконы')
+  })
 })
