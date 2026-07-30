@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LanguageProvider } from '../context/LanguageContext'
 import CatalogSection from './CatalogSection'
@@ -30,6 +30,21 @@ const page2 = {
   }],
 }
 
+// 2-kategoriya ("Германики") uchun birinchi sahifa — 1-kategoriyanikidan
+// butunlay boshqa mahsulot va o'zining "next"i bilan. Filtr almashtirilganda
+// ro'yxat NOLDAN qurilishini (append emas, replace) shu fixture orqali
+// isbotlaymiz: agar implementatsiya qo'shsa, 1-kategoriya mahsuloti ham
+// ko'rinib qolaveradi.
+const pageBFirst = {
+  count: 5, next: 'https://api.kebo-group.uz/api/product/?category=2&page=2', previous: null,
+  results: [{
+    id: 3, category: 2, code: 'КВ-201',
+    name_ru: 'Товар категории B', name_uz: '', name_en: '', name_zh: '',
+    tizer_ru: '', tizer_uz: '', tizer_en: '', tizer_zh: '',
+    image: null, order: 1,
+  }],
+}
+
 const renderCatalog = () =>
   render(<LanguageProvider><CatalogSection /></LanguageProvider>)
 
@@ -47,10 +62,12 @@ describe('CatalogSection', () => {
     expect(screen.getByRole('button', { name: 'Все' })).toBeInTheDocument()
   })
 
-  it('kategoriya tanlanganda filtr bilan qayta so\'raydi', async () => {
+  it('kategoriya tanlanganda filtr bilan qayta so\'raydi va ro\'yxatni ALMASHTIRADI', async () => {
     const user = userEvent.setup()
     vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
-    const products = vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+    const products = vi.spyOn(endpoints, 'fetchProducts').mockImplementation(
+      ({ category } = {}) => Promise.resolve(category === 2 ? pageBFirst : page1)
+    )
 
     renderCatalog()
     await waitFor(() => expect(screen.getByText('Санитарный силикон')).toBeInTheDocument())
@@ -59,6 +76,11 @@ describe('CatalogSection', () => {
 
     await waitFor(() =>
       expect(products).toHaveBeenLastCalledWith({ category: 2 }))
+
+    // Ro'yxat qo'shilmaydi — to'liq almashtiriladi: eski (1-kategoriya)
+    // mahsulot ekrandan yo'qoladi, yangisi (2-kategoriya) paydo bo'ladi.
+    await waitFor(() => expect(screen.getByText('Товар категории B')).toBeInTheDocument())
+    expect(screen.queryByText('Санитарный силикон')).not.toBeInTheDocument()
   })
 
   it('"Показать больше" keyingi sahifani qo\'shadi', async () => {
@@ -112,5 +134,68 @@ describe('CatalogSection', () => {
     expect(placeholder).toHaveClass('ProductCard__placeholder')
     expect(placeholder).not.toHaveClass('category-card__placeholder')
     expect(screen.queryByTestId('category-placeholder-p1')).not.toBeInTheDocument()
+  })
+
+  // Review topilmasi (Finding 1): "show more" so'rovi kutilayotganda
+  // foydalanuvchi kategoriyani almashtirsa, eski so'rov keyinroq javob
+  // qaytarganda uning natijasi joriy (yangi) ro'yxatga sizib chiqmasligi
+  // va joriy "next" kursorini bosib yubormasligi kerak.
+  it('eski kategoriyaning kechikkan "show more" javobi joriy kategoriya ro\'yxatiga sizib chiqmaydi', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    vi.spyOn(endpoints, 'fetchProducts').mockImplementation(
+      ({ category } = {}) => Promise.resolve(category === 2 ? pageBFirst : page1)
+    )
+
+    let resolveStale
+    const staleShowMore = new Promise((resolve) => { resolveStale = resolve })
+    vi.spyOn(endpoints, 'fetchUrl').mockReturnValue(staleShowMore)
+
+    renderCatalog()
+    await waitFor(() => expect(screen.getByText('Санитарный силикон')).toBeInTheDocument())
+
+    // 1-kategoriya uchun "show more" bosiladi — javob hali kelmagan
+    await user.click(screen.getByRole('button', { name: 'Показать больше' }))
+
+    // Javob kelmasdan turib 2-kategoriyaga o'tiladi
+    await user.click(screen.getByRole('button', { name: 'Герметики' }))
+    await waitFor(() => expect(screen.getByText('Товар категории B')).toBeInTheDocument())
+    // 2-kategoriyaning o'z "next"i bor — tugma ko'rinishi kerak
+    expect(screen.getByRole('button', { name: 'Показать больше' })).toBeInTheDocument()
+
+    // Endi 1-kategoriyaning eski (kechikkan) so'rovi javob qaytaradi
+    await act(async () => {
+      resolveStale(page2)
+      await staleShowMore
+    })
+
+    // Eski javobning mahsuloti joriy (2-kategoriya) ro'yxatiga qo'shilmagan
+    expect(screen.queryByText('Второй продукт')).not.toBeInTheDocument()
+    expect(screen.getByText('Товар категории B')).toBeInTheDocument()
+    // "next" ham eski javob bilan bosib yuborilmagan — 2-kategoriyaning
+    // o'z "next"i saqlanib, tugma hali ko'rinadi
+    expect(screen.getByRole('button', { name: 'Показать больше' })).toBeInTheDocument()
+  })
+
+  // Review topilmasi (Finding 3): "show more" muvaffaqiyatsiz bo'lsa xato
+  // yutilib ketmasligi, xabar ko'rsatilishi va tugma qayta urinish uchun
+  // ishlatilaveradigan bo'lishi kerak.
+  it('"Показать больше" muvaffaqiyatsiz bo\'lsa xato ko\'rsatadi va qayta urinishga ruxsat beradi', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+    vi.spyOn(endpoints, 'fetchUrl').mockRejectedValue(new Error('500'))
+
+    renderCatalog()
+    await waitFor(() => expect(screen.getByText('Санитарный силикон')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: 'Показать больше' }))
+
+    await waitFor(() =>
+      expect(screen.getByText(/Не удалось загрузить/)).toBeInTheDocument())
+
+    // Birinchi sahifa saqlanib qoladi, tugma qayta urinish uchun yoqilgan
+    expect(screen.getByText('Санитарный силикон')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Показать больше' })).toBeEnabled()
   })
 })

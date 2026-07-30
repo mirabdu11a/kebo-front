@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useApi } from '../hooks/useApi'
 import { fetchCategories, fetchProducts, fetchUrl } from '../api/endpoints'
@@ -15,6 +15,7 @@ export default function CatalogSection() {
   const [items, setItems] = useState([])
   const [next, setNext] = useState(null)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [moreError, setMoreError] = useState(null)
 
   const categories = useApi(fetchCategories)
   const products = useApi(
@@ -22,22 +23,45 @@ export default function CatalogSection() {
     [activeCategory]
   )
 
+  // Har bir kategoriya almashinuvida oshiriladi (muvaffaqiyatli yoki
+  // xatoli natijasidan qat'i nazar). "show more" shu qiymatni so'rov
+  // boshida ushlab qoladi va javob kelganda taqqoslaydi — agar shu orada
+  // kategoriya almashgan bo'lsa (generatsiya boshqa), eski javob
+  // e'tiborsiz qoldiriladi. useApi o'zining "alive" bayrog'i bilan xuddi
+  // shu muammoni fetch darajasida hal qiladi; bu yerda esa qo'lda
+  // boshqariladigan "ko'proq" holati (items/next/loadingMore) uchun xuddi
+  // shunday himoya kerak, chunki kategoriya tugmalari hech qachon
+  // o'chirilmaydi va eski so'rov davom etayotganda ham bosilishi mumkin.
+  const generationRef = useRef(0)
+  useEffect(() => {
+    generationRef.current += 1
+  }, [activeCategory])
+
   // Filtr o'zgarganda ro'yxat noldan quriladi; "ko'proq" bosilganda qo'shiladi
   useEffect(() => {
     if (!products.data) return
     setItems(products.data.results)
     setNext(products.data.next)
+    setLoadingMore(false)
+    setMoreError(null)
   }, [products.data])
 
   const showMore = async () => {
     if (!next) return
+    const generation = generationRef.current
     setLoadingMore(true)
+    setMoreError(null)
     try {
       const page = await fetchUrl(next)
+      // Kutish paytida kategoriya almashgan bo'lsa, bu javob eskirgan —
+      // joriy ro'yxatga qo'shilmasligi va "next"ni bosib yubormasligi kerak.
+      if (generationRef.current !== generation) return
       setItems((prev) => [...prev, ...page.results])
       setNext(page.next)
+    } catch (err) {
+      if (generationRef.current === generation) setMoreError(err)
     } finally {
-      setLoadingMore(false)
+      if (generationRef.current === generation) setLoadingMore(false)
     }
   }
 
@@ -110,6 +134,7 @@ export default function CatalogSection() {
                     >
                       {loadingMore ? t('stateLoading') : t('catalogShowMore')}
                     </button>
+                    {moreError && <p className="section-error">{t('stateError')}</p>}
                   </div>
                 )}
               </>
