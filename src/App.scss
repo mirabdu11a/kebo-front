@@ -1261,6 +1261,24 @@ $text-muted: #6b7280;
   }
 }
 
+// CategoryImage'ning "rasm yo'q" holati shu %-placeholder'ni @extend
+// qiladi. Sass placeholder selektori sifatida yozilgan, shuning uchun bu
+// ko'rinish faqat .category-card ichida emas — kelajakda boshqa (masalan,
+// mahsulot) kartalari ham xuddi shu stilni @extend orqali qayta
+// ishlatishi mumkin, uni .category-card blokidan ko'chirib olmasdan.
+%media-tile-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #eceef1;
+  border-radius: 8px;
+  color: var(--brd-color, #143D60);
+  font-size: 32px;
+  font-weight: 600;
+}
+
 .category-card {
   &--skeleton {
     min-height: 150px;
@@ -1270,16 +1288,7 @@ $text-muted: #6b7280;
   }
 
   &__placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #eceef1;
-    border-radius: 8px;
-    color: var(--brd-color, #143D60);
-    font-size: 32px;
-    font-weight: 600;
+    @extend %media-tile-placeholder;
   }
 }
 
