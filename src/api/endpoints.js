@@ -1,4 +1,4 @@
-import { apiGet } from './client'
+import { apiGet, request } from './client'
 
 export const fetchCategories = () => apiGet('/api/category/')
 
@@ -11,9 +11,7 @@ export function fetchProducts({ category, page } = {}) {
 }
 
 // Sahifalashda backend to'liq `next` URL qaytaradi — uni shundayligicha
-// ishlatamiz, qayta qurmaymiz.
-export async function fetchUrl(url) {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`API ${url} so'rovi ${res.status} bilan tugadi`)
-  return res.json()
-}
+// ishlatamiz, qayta qurmaymiz. fetch/ok-tekshiruv/json mantig'i client.js
+// dagi `request` bilan bir joyda saqlanadi, shunda xato xabari ikkalasida
+// ham bir xil qoladi.
+export const fetchUrl = (url) => request(url)
