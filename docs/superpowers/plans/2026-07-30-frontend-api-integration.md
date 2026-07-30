@@ -729,12 +729,12 @@ export default {
 
   aboutSectionTitle: '关于我们公司',
   aboutBrand: 'KEBO',
-  aboutIntro: '“Kebo Uzbekistan” 是一家专营建筑化学品的商店，提供种类齐全的优质материалы。',
+  aboutIntro: '“Kebo Uzbekistan” 是一家专营建筑化学品的商店，提供种类齐全的优质材料。',
   aboutMore: '了解更多',
   aboutValuesTitle: '我们的品牌价值',
   aboutValuesText: '每一件 KEBO 产品都是品质、耐久与专业的象征。',
   aboutGeoTitle: '广泛的配送范围',
-  aboutGeoText: 'KEBO 产品配送至全国各地 — 从大型建材basa到小型商店。',
+  aboutGeoText: 'KEBO 产品配送至全国各地 — 从大型建材市场到小型商店。',
   aboutServiceTitle: '服务与支持',
   aboutServiceText: '我们的团队始终在您身边 — 从咨询到交付。',
   aboutTeamTitle: '我们的团队',
@@ -780,8 +780,6 @@ export default {
   stateError: '无法加载数据，请稍后重试。',
 }
 ```
-
-**Diqqat:** `zh.js` da ikkita joyda ruscha so'z qolib ketgan — `aboutIntro` dagi `материалы` va `aboutGeoText` dagi `basa`. Ularni mos xitoycha so'zlarga almashtiring: `材料` va `建材市场`. Bu ataylab qoldirilgan xato emas, tarjima qilishda e'tibordan chetda qolgan joy — tuzating.
 
 - [ ] **Step 5: i18next ni o'rnatish va sozlash**
 
@@ -1481,6 +1479,25 @@ npm test src/components/Category.test.jsx
 ```
 
 Kutilgan: FAIL — hozirgi `Category.jsx` hardcode massivdan ishlaydi, `category-skeleton` topilmaydi.
+
+**Agar `vi.spyOn(endpoints, 'fetchCategories')` mockni ushlamasa** — ya'ni
+komponent haqiqiy `fetch` ni chaqirsa — bu ESM bilan bog'liq ma'lum tuzoq:
+komponent `import { fetchCategories }` orqali funksiyani bevosita bog'lab
+oladi. Bunday holatda `vi.mock` ga o'ting:
+
+```js
+vi.mock('../api/endpoints', () => ({
+  fetchCategories: vi.fn(),
+  fetchProducts: vi.fn(),
+  fetchUrl: vi.fn(),
+}))
+import { fetchCategories } from '../api/endpoints'
+// keyin har testda: fetchCategories.mockResolvedValue(CATEGORIES)
+```
+
+`vi.mock` fayl boshiga ko'tariladi, shuning uchun importlardan yuqorida
+turgandek yozilsa ham ishlaydi. Bu o'zgarish `CatalogSection.test.jsx` ga
+ham tegishli — ikkalasida bir xil yondashuv ishlatilsin.
 
 - [ ] **Step 3: `CategoryImage` ni yozish**
 
