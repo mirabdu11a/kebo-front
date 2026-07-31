@@ -9,6 +9,7 @@ export default {
   navAbout: 'О компании',
   navCatalog: 'Каталог',
   navContacts: 'Контакты',
+  navMenuToggle: 'Меню',
 
   // HomeHeader
   heroTitle: 'Создаем надежность в каждой детали строительства.',

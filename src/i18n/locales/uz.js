@@ -3,6 +3,7 @@ export default {
   navAbout: 'Kompaniya haqida',
   navCatalog: 'Katalog',
   navContacts: 'Kontaktlar',
+  navMenuToggle: 'Menyu',
 
   heroTitle: 'Qurilishning har bir detalida ishonchlilik yaratamiz.',
   heroSubtitle: 'KEBO — har qanday qurilish va montaj ishlari uchun ishonchlilik, uzoq muddatlilik va sifat.',
