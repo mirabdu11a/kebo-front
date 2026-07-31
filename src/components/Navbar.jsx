@@ -1,65 +1,84 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import logo from '../assets/logo.svg'
 import { useLanguage } from '../context/LanguageContext'
 import { LANGUAGES } from '../i18n'
+import { useDismissable } from '../hooks/useDismissable'
 
 export default function Navbar() {
   const { t } = useTranslation()
   const { language, changeLanguage } = useLanguage()
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
+  const [langOpen, setLangOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeLang = useCallback(() => setLangOpen(false), [])
+  const langRef = useDismissable(langOpen, closeLang)
+
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  const menuRef = useDismissable(menuOpen, closeMenu)
 
   const current = LANGUAGES.find((l) => l.code === language) ?? LANGUAGES[0]
 
-  // Tashqariga bosilganda va Escape da yopiladi
-  useEffect(() => {
-    if (!open) return
-    const onClick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
-    }
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
   const select = (code) => {
     changeLanguage(code)
-    setOpen(false)
+    setLangOpen(false)
+  }
+
+  // Ikkala dropdown bir vaqtda ochiq bo'lmasligi uchun har biri ochilishda
+  // ikkinchisini yopadi.
+  const toggleLang = () => {
+    setLangOpen((v) => !v)
+    setMenuOpen(false)
+  }
+
+  const toggleMenu = () => {
+    setMenuOpen((v) => !v)
+    setLangOpen(false)
   }
 
   return (
     <nav className='Navbar'>
       <div className="container">
-        <div className="nav-body">
+        {/*
+          menuRef `nav-body` ga biriktirilgan, `<ul id="nav-menu">` ga emas.
+          Sabab: hamburger tugmasi `.nav-contacts` ichida, ya'ni `<ul>`
+          tashqarisida joylashgan. Agar ref faqat `<ul>` ga biriktirilsa,
+          tugmani bosish useDismissable uchun "tashqariga bosish" hisoblanadi
+          (mousedown click dan oldin ishlaydi) va onClose ochilgan menyuni
+          darhol yopib, toggleMenu uni qayta ochib qo'yishi mumkin. `nav-body`
+          ham `<ul>` ni, ham tugmani o'z ichiga oladi, shuning uchun ikkalasi
+          ham "ichkari" hisoblanadi — xuddi til dropdowni uchun `langRef` ning
+          `.language` ga (tugma va menyuni birga qamrab) biriktirilgani kabi.
+        */}
+        <div className="nav-body" ref={menuRef}>
           <img src={logo} alt="kebo logo" />
 
-          <ul className="nav-links">
-            <li><NavLink to='/'>{t('navHome')}</NavLink></li>
-            <li><NavLink to='/about'>{t('navAbout')}</NavLink></li>
-            <li><NavLink to='/products'>{t('navCatalog')}</NavLink></li>
-            <li><NavLink to='/contact'>{t('navContacts')}</NavLink></li>
+          <ul
+            id="nav-menu"
+            data-testid="nav-menu"
+            className={'nav-links' + (menuOpen ? ' nav-links--open' : '')}
+          >
+            <li><NavLink to='/' onClick={closeMenu}>{t('navHome')}</NavLink></li>
+            <li><NavLink to='/about' onClick={closeMenu}>{t('navAbout')}</NavLink></li>
+            <li><NavLink to='/products' onClick={closeMenu}>{t('navCatalog')}</NavLink></li>
+            <li><NavLink to='/contact' onClick={closeMenu}>{t('navContacts')}</NavLink></li>
           </ul>
 
           <div className='nav-contacts'>
-            <div className='language' ref={wrapRef}>
+            <div className='language' ref={langRef}>
               <button
                 type="button"
                 className='language__toggle'
                 aria-haspopup="listbox"
-                aria-expanded={open}
-                onClick={() => setOpen((v) => !v)}
+                aria-expanded={langOpen}
+                onClick={toggleLang}
               >
                 <img className='language__flag' src={current.flag} alt="" />
                 <span className='language__label'>{current.label}</span>
               </button>
 
-              {open && (
+              {langOpen && (
                 <ul className='language__menu' role="listbox">
                   {LANGUAGES.map((l) => (
                     <li key={l.code}>
@@ -90,6 +109,19 @@ export default function Navbar() {
                 +998 97 755 99 69
               </div>
             </a>
+
+            <button
+              type="button"
+              className='nav-toggle'
+              aria-label={t('navMenuToggle')}
+              aria-expanded={menuOpen}
+              aria-controls="nav-menu"
+              onClick={toggleMenu}
+            >
+              <span className='nav-toggle__bar' />
+              <span className='nav-toggle__bar' />
+              <span className='nav-toggle__bar' />
+            </button>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ export default {
   navAbout: '关于我们',
   navCatalog: '产品目录',
   navContacts: '联系方式',
+  navMenuToggle: '菜单',
 
   heroTitle: '为建筑的每个细节打造可靠品质。',
   heroSubtitle: 'KEBO — 为各类建筑与安装工程提供可靠、耐久与优质的产品。',

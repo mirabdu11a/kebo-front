@@ -3,6 +3,7 @@ export default {
   navAbout: 'About',
   navCatalog: 'Catalog',
   navContacts: 'Contacts',
+  navMenuToggle: 'Menu',
 
   heroTitle: 'We build reliability into every detail of construction.',
   heroSubtitle: 'KEBO — reliability, durability and quality for any construction and installation work.',

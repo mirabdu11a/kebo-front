@@ -114,8 +114,120 @@
       }
     }
 
+    // Markupda tugma .nav-contacts ichida turadi; bu yerda avlod selektori
+    // sifatida yozilgan, shuning uchun joylashuvi muhim emas.
+    .nav-toggle{
+      display: none;           // ≥992px da ko'rinmaydi
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;             // barmoq uchun minimal nishon
+      height: 44px;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--brd-color, #143D60);
+      border-radius: 12px;
+      cursor: pointer;
+
+      &__bar{
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--brd-color, #143D60);
+        border-radius: 2px;
+        transition: transform .2s ease, opacity .2s ease;
+      }
+
+      // Holat aria-expanded dan o'qiladi — alohida klass kerak emas va
+      // ko'rinish bilan kirish imkoniyati atributi doim mos bo'ladi.
+      &[aria-expanded="true"]{
+        .nav-toggle__bar:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+        .nav-toggle__bar:nth-child(2){ opacity: 0; }
+        .nav-toggle__bar:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+      }
+    }
+
   }
 
+}
+
+// 991.98px, 992px emas: spec jadvali "≥992px — hozirgidek" deydi, shuning
+// uchun aynan 992px hali keng ko'rinish bo'lishi kerak. Loyihada import
+// qilingan Bootstrap ham `lg` uchun aynan shu qiymatni ishlatadi, ya'ni
+// ikkalasi bir xil nuqtada almashadi.
+@media (max-width: 991.98px) {
+  .Navbar{
+    .nav-body{
+      // Havolalar navbardan pastga tushadi — qator faqat logo, til,
+      // telefon va hamburgerdan iborat qoladi.
+      position: relative;
+
+      .nav-toggle{ display: flex; }
+
+      .nav-links{
+        display: none;
+        position: absolute;
+        top: calc(100% + 16px);
+        left: 0;
+        right: 0;
+        z-index: 40;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(20, 61, 96, .18);
+
+        &--open{ display: flex; }
+
+        li{ width: 100%; }
+
+        a{
+          display: block;
+          padding: 12px 16px;
+          text-align: left;
+          border-radius: 8px;
+
+          &:hover{ background: #f4f5f7; }
+        }
+      }
+    }
+  }
+}
+
+// Keng ko'rinishning eng tor uchi. 992px da `.container` ~968px kontent
+// beradi va o'zbekcha havolalar (eng uzun matnlar: "Kompaniya haqida",
+// "Bosh sahifa") 40px oraliq bilan sig'may, ikki qatorga o'ralib ketardi.
+// Brauzerda o'lchandi: 992-999px da o'raladi, 1000px dan boshlab toza.
+// Oraliqni qisqartirish 48px bo'shatadi — bu chegarani butunlay yopadi va
+// hamburger nuqtasini Bootstrap `lg` bilan bir joyda qoldiradi.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .Navbar .nav-body .nav-links{
+    gap: 24px;
+  }
+}
+
+// 575.98px — yuqoridagi bilan bir xil sabab: spec "<576px" deydi, ya'ni
+// aynan 576px da telefon raqami matni hali ko'rinishi kerak.
+@media (max-width: 575.98px) {
+  .Navbar .nav-body .nav-contacts{
+    gap: 8px;
+
+    .language{
+      padding: 10px;
+      gap: 8px;
+
+      .language__label{ display: none; }   // faqat bayroq qoladi
+    }
+
+    .phone-number{
+      padding: 10px;
+      font-size: 0;                        // matn tugunlarini yashiradi
+
+      svg{ font-size: initial; }           // ikonka o'z o'lchamida qoladi
+    }
+  }
 }
 
 .pattern-bg {
