@@ -1283,7 +1283,13 @@ $text-muted: #6b7280;
     cursor: pointer;
   }
 
-  &__flag { font-size: 18px; line-height: 1; }
+  &__flag {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
 
   &__menu {
     position: absolute;

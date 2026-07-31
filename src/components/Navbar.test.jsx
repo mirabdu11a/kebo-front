@@ -71,4 +71,25 @@ describe('Navbar til almashtirgich', () => {
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
+
+  it('har bir variant o\'zining SVG bayrog\'ini <img> sifatida ko\'rsatadi', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole('button', { name: /Русский/i }))
+
+    const options = screen.getAllByRole('option')
+    expect(options).toHaveLength(4)
+
+    const flagSrcs = options.map((option) => {
+      const img = option.querySelector('img')
+      expect(img).toBeInTheDocument()
+      expect(img).toHaveAttribute('alt', '')
+      return img.getAttribute('src')
+    })
+
+    // To'rttala bayroq har xil SVG assetga ishora qilishi kerak — masalan,
+    // gb.svg (en) va cn.svg (zh) chalkashib ketmasligi shu yerda tutiladi.
+    expect(new Set(flagSrcs).size).toBe(4)
+  })
 })

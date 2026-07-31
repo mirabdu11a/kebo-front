@@ -55,7 +55,7 @@ export default function Navbar() {
                 aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
               >
-                <span className='language__flag'>{current.flag}</span>
+                <img className='language__flag' src={current.flag} alt="" />
                 <span className='language__label'>{current.label}</span>
               </button>
 
@@ -73,7 +73,7 @@ export default function Navbar() {
                         }
                         onClick={() => select(l.code)}
                       >
-                        <span className='language__flag'>{l.flag}</span>
+                        <img className='language__flag' src={l.flag} alt="" />
                         <span>{l.label}</span>
                       </button>
                     </li>
