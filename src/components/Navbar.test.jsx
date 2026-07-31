@@ -164,6 +164,37 @@ describe('Navbar hamburger menyusi', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
+  it('tugma qayta bosilganda yopiladi', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole('button', { name: 'Меню' }))
+    expect(screen.getByTestId('nav-menu')).toHaveClass('nav-links--open')
+
+    // Bu test aynan useDismissable tuzog'ini qo'riqlaydi: agar menuRef
+    // `nav-body` o'rniga `<ul>` ga biriktirilsa, tugma panel tashqarisida
+    // qoladi. Shunda `mousedown` (u `click` dan oldin ishlaydi) onClose ni
+    // chaqirib menyuni yopadi, keyin tugmaning onClick i uni qayta ochib
+    // qo'yadi — ya'ni menyuni tugma bilan yopib bo'lmaydi.
+    await user.click(screen.getByRole('button', { name: 'Меню' }))
+
+    expect(screen.getByRole('button', { name: 'Меню' }))
+      .toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByTestId('nav-menu')).not.toHaveClass('nav-links--open')
+  })
+
+  it('tashqariga bosilganda yopiladi', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole('button', { name: 'Меню' }))
+    expect(screen.getByTestId('nav-menu')).toHaveClass('nav-links--open')
+
+    await user.click(document.body)
+
+    expect(screen.getByTestId('nav-menu')).not.toHaveClass('nav-links--open')
+  })
+
   it('menyu havolalari yopiq holatda ham DOM da qoladi', () => {
     renderNavbar()
     // Ko'rinishni CSS boshqaradi; havolalar hech qachon DOM dan chiqmaydi,
