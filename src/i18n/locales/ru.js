@@ -42,6 +42,7 @@ export default {
   productsViewAll: 'Посмотреть все',
   catalogAll: 'Все',
   catalogShowMore: 'Показать больше',
+  catalogEmpty: 'Товары появятся здесь в ближайшее время.',
 
   // AdviceSection
   adviceTitle: 'Области применения',
@@ -75,6 +76,7 @@ export default {
 
   // Footer
   footerSitemap: 'Карта сайта',
+  footerContacts: 'Контакты',
   footerAddress: 'Адрес :',
   footerPhone: 'Телефон:',
   footerEmail: 'E-mail:',

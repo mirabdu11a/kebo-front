@@ -7,6 +7,12 @@ import { pickLocale } from '../utils/locale'
 import { mediaUrl } from '../api/client'
 import CategoryImage from './CategoryImage'
 
+// Kategoriyalar hali kelmagan paytda sidebar'da ko'rsatiladigan skeleton
+// tugmalar soni. Category.jsx dagi SKELETON_COUNT kabi — haqiqiy
+// kategoriya soniga bog'liq emas, faqat catalogAll tugmasi bevosita
+// 11 ta tugmaga sakramasligi uchun oraliq bosqich (Finding 4).
+const SIDEBAR_SKELETON_COUNT = 6
+
 export default function CatalogSection() {
   const { t } = useTranslation()
   const { language } = useLanguage()
@@ -83,24 +89,38 @@ export default function CatalogSection() {
               {t('catalogAll')}
             </button>
 
-            {(categories.data ?? []).map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className={
-                  'CatalogSection__categoryBtn' +
-                  (activeCategory === c.id ? ' CatalogSection__categoryBtn--active' : '')
-                }
-                onClick={() => setActiveCategory(c.id)}
-              >
-                {pickLocale(c, language, 'name')}
-              </button>
-            ))}
+            {categories.loading
+              ? Array.from({ length: SIDEBAR_SKELETON_COUNT }, (_, i) => (
+                  <div
+                    className="CatalogSection__categoryBtn CatalogSection__categoryBtn--skeleton"
+                    key={i}
+                    aria-hidden="true"
+                  />
+                ))
+              : (categories.data ?? []).map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={
+                      'CatalogSection__categoryBtn' +
+                      (activeCategory === c.id ? ' CatalogSection__categoryBtn--active' : '')
+                    }
+                    onClick={() => setActiveCategory(c.id)}
+                  >
+                    {pickLocale(c, language, 'name')}
+                  </button>
+                ))}
           </aside>
 
           <div className="CatalogSection__content">
             {products.error ? (
               <p className="section-error">{t('stateError')}</p>
+            ) : !products.loading && items.length === 0 ? (
+              // Productionda hozir count:0 — bu holat har doim shu yerdan
+              // ko'rinadi. Yuklanish paytida items ham [] bo'ladi, shuning
+              // uchun !products.loading tekshiruvi shart — aks holda bo'sh
+              // xabar bir lahza yuklanayotganda ham chaqib ketardi (Finding 4).
+              <p className="section-empty">{t('catalogEmpty')}</p>
             ) : (
               <>
                 <div className="CatalogSection__grid">
@@ -115,6 +135,7 @@ export default function CatalogSection() {
                             alt={name}
                             id={`p${p.id}`}
                             className="ProductCard__placeholder"
+                            imgClassName="ProductCard__image"
                             testIdPrefix="product-placeholder"
                           />
                         </div>

@@ -118,6 +118,35 @@ describe('CatalogSection', () => {
       expect(screen.getByText(/Не удалось загрузить/)).toBeInTheDocument())
   })
 
+  // Review topilmasi (Finding 4): productionda hozir count:0 — bo'sh
+  // grid o'rniga tarjima qilingan xabar chiqishi kerak, sahifa butunlay
+  // bo'sh qolmasligi uchun.
+  it('mahsulotlar ro\'yxati bo\'sh bo\'lsa tarjima qilingan xabar ko\'rsatadi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue({
+      count: 0, next: null, previous: null, results: [],
+    })
+
+    renderCatalog()
+
+    await waitFor(() =>
+      expect(screen.getByText('Товары появятся здесь в ближайшее время.')).toBeInTheDocument())
+    // Bo'sh grid emas, xabar ko'rsatiladi
+    expect(document.querySelector('.CatalogSection__grid')).toBeNull()
+  })
+
+  // Kategoriyalar hali kelmagan paytda sidebar "Все"dan to'g'ridan-to'g'ri
+  // 11 tugmaga sakramasligi kerak — oraliqda skeleton tugmalar turadi.
+  it('kategoriyalar yuklanayotganda sidebar skeleton tugmalar ko\'rsatadi', () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockReturnValue(new Promise(() => {}))
+    vi.spyOn(endpoints, 'fetchProducts').mockReturnValue(new Promise(() => {}))
+
+    const { container } = renderCatalog()
+
+    expect(screen.getByRole('button', { name: 'Все' })).toBeInTheDocument()
+    expect(container.querySelectorAll('.CatalogSection__categoryBtn--skeleton').length).toBeGreaterThan(0)
+  })
+
   // CategoryImage endi className/testIdPrefix qabul qiladi (Task 6 review
   // topilmasi). Agar CatalogSection ularni uzatmasa, har bir mahsulot
   // kartasi sukut bo'yicha 'category-card__placeholder' klassini va

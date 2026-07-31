@@ -32,6 +32,7 @@ export default {
   productsViewAll: 'View all',
   catalogAll: 'All',
   catalogShowMore: 'Show more',
+  catalogEmpty: 'Products will appear here soon.',
 
   adviceTitle: 'Applications',
   adviceTile: 'For tiling',
@@ -61,6 +62,7 @@ export default {
   contactSocial: 'Social media',
 
   footerSitemap: 'Sitemap',
+  footerContacts: 'Contacts',
   footerAddress: 'Address :',
   footerPhone: 'Phone:',
   footerEmail: 'E-mail:',

@@ -8,11 +8,18 @@
 // shu komponentni qayta ishlatganda o'z className/testIdPrefix qiymatini
 // beradi — aks holda har bir mahsulot kartasi "category-" degan yolg'on
 // testid va category'ga xos SCSS klassini meros qilib olar edi.
+//
+// `imgClassName` — <img> shoxobiga alohida uzatiladi (Finding 3 review
+// tuzatishi). `className` faqat placeholder <div>'ga tegishli bo'lgani
+// uchun, rasm haqiqatan bor bo'lganda uni <img>'ga berish noto'g'ri
+// bo'lardi (masalan category-card__placeholder klassi <img>'da ma'nosiz).
+// Shu sabab ikkalasi alohida prop.
 export default function CategoryImage({
   src,
   alt,
   id,
   className = 'category-card__placeholder',
+  imgClassName,
   testIdPrefix = 'category-placeholder',
 }) {
   if (!src) {
@@ -22,5 +29,5 @@ export default function CategoryImage({
       </div>
     )
   }
-  return <img src={src} alt={alt} loading="lazy" />
+  return <img src={src} alt={alt} loading="lazy" className={imgClassName} />
 }

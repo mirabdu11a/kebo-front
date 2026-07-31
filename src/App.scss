@@ -343,6 +343,19 @@
         max-height: 100%;
         object-fit: contain;
       }
+
+      // CategoryImage'ning "rasm yo'q" holati <div> qaytaradi (bu yerdagi
+      // `img` qoidasi qo'llanmaydi). %media-tile-placeholder o'zi
+      // width:100% + aspect-ratio:1/1 beradi — 130px balandlikdagi shu
+      // qobiqqa emas, karta kengligiga qarab kattalashadi (Finding 2).
+      // Shu yerda balandlikdan (100%) hisoblab, kenglikni aspect-ratio
+      // orqali moslashtiramiz — xuddi <img>'ning max-height:100% qilgani kabi.
+      .category-card__placeholder {
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+      }
     }
 
     &__title {
@@ -354,7 +367,26 @@
       line-height: normal;
     }
 
-  
+    // Skeleton ham .category-card klassini ko'taradi, shuning uchun
+    // shu blokdagi `.Category .category-card { background: ... }` bilan
+    // specificity durrang teng (0,2,0) bo'lib, faylning oxirroq joyidagi
+    // yagona-klassli `.category-card--skeleton` qoidasi yutqazib qolar edi
+    // (Finding 1). Shu yerda ikkala klassni birlashtirib
+    // (.Category .category-card.category-card--skeleton, specificity
+    // 0,3,0) tartibga qaramasdan albatta g'alaba qozonadigan qilamiz.
+    // min-height — brauzerda o'lchangan haqiqiy karta balandligi. Sarlavha
+    // bir qatorli bo'lsa karta 213.5px, ikki qatorli (uzunroq nom) bo'lsa
+    // grid qatori 237px gacha cho'ziladi (CSS Grid qator ichidagi eng
+    // baland kartaga moslaydi). Ikkalasi orasidagi o'rtacha qiymat —
+    // qaysi qatorda necha qatorli sarlavha chiqishi oldindan noma'lum,
+    // shuning uchun ikkala tomonga ham taxminan ~12px farq qoldiradi,
+    // eski ~80px sakrashning o'rniga.
+    &.category-card--skeleton {
+      min-height: 225px;
+      background: linear-gradient(90deg, #f4f5f7 25%, #eceef1 37%, #f4f5f7 63%);
+      background-size: 400% 100%;
+      animation: kebo-shimmer 1.4s ease infinite;
+    }
   }
 }
 
@@ -501,10 +533,24 @@
     .product-img{
       position: relative;
       display: flex;
+      align-items: center;
       justify-content: center;
+      // Rasm bo'lmasa .product-img__placeholder (%media-tile-placeholder)
+      // width:100% + aspect-ratio:1/1 orqali o'zi kvadrat bo'ladi. Rasm
+      // bor holatda ham xuddi shu 1:1 qobiqqa mos kelishi uchun konteynerga
+      // ham aspect-ratio beramiz — CategoryImage'ning haqiqiy <img> shoxobi
+      // (Finding 3) shu qobiq ichida max-width/max-height:100% bilan
+      // cheklanadi, aks holda rasm tabiiy o'lchamida chiqib ketardi.
+      aspect-ratio: 1 / 1;
       margin-bottom: 8px;
       border-radius: 8px;
       background: #FFF;
+
+      .product-img__image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
 
       .model{
         position: absolute;
@@ -1080,6 +1126,16 @@ $text-muted: #6b7280;
         background: $navy-hover;
       }
     }
+
+    // Kategoriyalar hali kelmagan bo'lsa "Все" yonida shu skeletonlar
+    // turadi — sidebar bevosita 1 tugmadan 11 tugmaga sakramaydi
+    // (Finding 4). Interaktiv emas, shuning uchun cursor va hover yo'q.
+    &--skeleton {
+      background: linear-gradient(90deg, #f4f5f7 25%, #eceef1 37%, #f4f5f7 63%);
+      background-size: 400% 100%;
+      animation: kebo-shimmer 1.4s ease infinite;
+      cursor: default;
+    }
   }
 
   &__content {
@@ -1279,14 +1335,11 @@ $text-muted: #6b7280;
   font-weight: 600;
 }
 
+// Skeleton ko'rinishi endi yuqorida .Category { .category-card { ... } }
+// ichida &.category-card--skeleton sifatida beriladi (Finding 1) — shu
+// yerda qoldirilsa specificity 0,1,0 bo'lib, .Category .category-card
+// (0,2,0) tomonidan doim yutqazib qo'yiladi.
 .category-card {
-  &--skeleton {
-    min-height: 150px;
-    background: linear-gradient(90deg, #f4f5f7 25%, #eceef1 37%, #f4f5f7 63%);
-    background-size: 400% 100%;
-    animation: kebo-shimmer 1.4s ease infinite;
-  }
-
   &__placeholder {
     @extend %media-tile-placeholder;
   }
@@ -1306,6 +1359,15 @@ $text-muted: #6b7280;
 .section-error {
   padding: 24px 0;
   color: #9a9a9a;
+}
+
+// /products bo'sh natijada butun kontent ustuni bo'sh qolmasligi uchun
+// (Finding 4) — hozircha productionda count:0, shuning uchun bu holat
+// har doim shu yerda ko'rinadi.
+.section-empty {
+  padding: 48px 0;
+  color: #9a9a9a;
+  text-align: center;
 }
 
 @keyframes kebo-shimmer {

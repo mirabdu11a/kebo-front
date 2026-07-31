@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div className="col-md-3 block2">
-            <h3>{t('footerSitemap')}</h3>
+            <h3>{t('footerContacts')}</h3>
             <div>
               {t('footerAddress')} <br />
               {t('contactAddress')}

@@ -32,6 +32,7 @@ export default {
   productsViewAll: '查看全部',
   catalogAll: '全部',
   catalogShowMore: '显示更多',
+  catalogEmpty: '产品即将在此展示。',
 
   adviceTitle: '应用领域',
   adviceTile: '瓷砖施工',
@@ -61,6 +62,7 @@ export default {
   contactSocial: '社交媒体',
 
   footerSitemap: '网站地图',
+  footerContacts: '联系方式',
   footerAddress: '地址：',
   footerPhone: '电话：',
   footerEmail: '电子邮箱：',

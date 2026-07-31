@@ -32,6 +32,7 @@ export default {
   productsViewAll: 'Hammasini ko\'rish',
   catalogAll: 'Hammasi',
   catalogShowMore: 'Ko\'proq ko\'rsatish',
+  catalogEmpty: 'Mahsulotlar tez orada shu yerda paydo bo\'ladi.',
 
   adviceTitle: 'Qo\'llash sohalari',
   adviceTile: 'Plitka uchun',
@@ -61,6 +62,7 @@ export default {
   contactSocial: 'Ijtimoiy tarmoqlar',
 
   footerSitemap: 'Sayt xaritasi',
+  footerContacts: 'Kontaktlar',
   footerAddress: 'Manzil :',
   footerPhone: 'Telefon:',
   footerEmail: 'E-mail:',

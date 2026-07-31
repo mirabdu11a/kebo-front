@@ -35,6 +35,7 @@ export default function HomeProductsSection() {
                       alt={name}
                       id={`h${p.id}`}
                       className="product-img__placeholder"
+                      imgClassName="product-img__image"
                       testIdPrefix="home-product-placeholder"
                     />
                     <div className='model'>{p.code}</div>
