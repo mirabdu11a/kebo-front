@@ -61,6 +61,7 @@ export default {
   contactFormTitle: 'СВЯЖИТЕСЬ С НАМИ',
   contactName: 'ИМЯ:',
   contactPhone: 'НОМЕР ТЕЛЕФОНА:',
+  contactEmailLabel: 'EMAIL:',
   contactMessage: 'ВАШЕ СООБЩЕНИЕ:',
   contactSubmit: 'ОТПРАВИТЬ СООБЩЕНИЕ',
   contactNamePlaceholder: 'Введите ваше имя*',
@@ -76,6 +77,7 @@ export default {
   footerSitemap: 'Карта сайта',
   footerAddress: 'Адрес :',
   footerPhone: 'Телефон:',
+  footerEmail: 'E-mail:',
   footerCopyright: '© KEBO 2026. Все права защищены.',
 
   // Holatlar

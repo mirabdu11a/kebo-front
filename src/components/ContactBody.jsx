@@ -25,7 +25,7 @@ export default function ContactBody() {
                 </div>
 
                 <div className="col-md-12 input-block">
-                  <p>EMAIL:</p>
+                  <p>{t('contactEmailLabel')}</p>
                   <input type="text"  placeholder={t('contactEmailPlaceholder')}/>
                 </div>
 

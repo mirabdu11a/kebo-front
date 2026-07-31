@@ -48,6 +48,7 @@ export default {
   contactFormTitle: '联系我们',
   contactName: '姓名：',
   contactPhone: '电话号码：',
+  contactEmailLabel: '邮箱：',
   contactMessage: '您的留言：',
   contactSubmit: '发送留言',
   contactNamePlaceholder: '请输入您的姓名*',
@@ -62,6 +63,7 @@ export default {
   footerSitemap: '网站地图',
   footerAddress: '地址：',
   footerPhone: '电话：',
+  footerEmail: '电子邮箱：',
   footerCopyright: '© KEBO 2026. 版权所有。',
 
   stateLoading: '加载中...',

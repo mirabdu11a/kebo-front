@@ -48,6 +48,7 @@ export default {
   contactFormTitle: 'BIZ BILAN BOG\'LANING',
   contactName: 'ISM:',
   contactPhone: 'TELEFON RAQAMI:',
+  contactEmailLabel: 'EMAIL:',
   contactMessage: 'XABARINGIZ:',
   contactSubmit: 'XABAR YUBORISH',
   contactNamePlaceholder: 'Ismingizni kiriting*',
@@ -62,6 +63,7 @@ export default {
   footerSitemap: 'Sayt xaritasi',
   footerAddress: 'Manzil :',
   footerPhone: 'Telefon:',
+  footerEmail: 'E-mail:',
   footerCopyright: '© KEBO 2026. Barcha huquqlar himoyalangan.',
 
   stateLoading: 'Yuklanmoqda...',

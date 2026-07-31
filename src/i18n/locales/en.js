@@ -48,6 +48,7 @@ export default {
   contactFormTitle: 'GET IN TOUCH',
   contactName: 'NAME:',
   contactPhone: 'PHONE NUMBER:',
+  contactEmailLabel: 'EMAIL:',
   contactMessage: 'YOUR MESSAGE:',
   contactSubmit: 'SEND MESSAGE',
   contactNamePlaceholder: 'Enter your name*',
@@ -62,6 +63,7 @@ export default {
   footerSitemap: 'Sitemap',
   footerAddress: 'Address :',
   footerPhone: 'Phone:',
+  footerEmail: 'E-mail:',
   footerCopyright: '© KEBO 2026. All rights reserved.',
 
   stateLoading: 'Loading...',

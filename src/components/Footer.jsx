@@ -101,7 +101,7 @@ export default function Footer() {
 
             </div>
             <div>
-                E-mail: <br /> bahtiyor0222@mail.ru
+                {t('footerEmail')} <br /> bahtiyor0222@mail.ru
 
             </div>
           </div>
