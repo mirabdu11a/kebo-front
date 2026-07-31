@@ -1,36 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import logo from '../assets/logo.svg'
 import { useLanguage } from '../context/LanguageContext'
 import { LANGUAGES } from '../i18n'
+import { useDismissable } from '../hooks/useDismissable'
 
 export default function Navbar() {
   const { t } = useTranslation()
   const { language, changeLanguage } = useLanguage()
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
+  const [langOpen, setLangOpen] = useState(false)
+
+  const closeLang = useCallback(() => setLangOpen(false), [])
+  const langRef = useDismissable(langOpen, closeLang)
 
   const current = LANGUAGES.find((l) => l.code === language) ?? LANGUAGES[0]
 
-  // Tashqariga bosilganda va Escape da yopiladi
-  useEffect(() => {
-    if (!open) return
-    const onClick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
-    }
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
   const select = (code) => {
     changeLanguage(code)
-    setOpen(false)
+    setLangOpen(false)
   }
 
   return (
@@ -47,19 +35,19 @@ export default function Navbar() {
           </ul>
 
           <div className='nav-contacts'>
-            <div className='language' ref={wrapRef}>
+            <div className='language' ref={langRef}>
               <button
                 type="button"
                 className='language__toggle'
                 aria-haspopup="listbox"
-                aria-expanded={open}
-                onClick={() => setOpen((v) => !v)}
+                aria-expanded={langOpen}
+                onClick={() => setLangOpen((v) => !v)}
               >
                 <img className='language__flag' src={current.flag} alt="" />
                 <span className='language__label'>{current.label}</span>
               </button>
 
-              {open && (
+              {langOpen && (
                 <ul className='language__menu' role="listbox">
                   {LANGUAGES.map((l) => (
                     <li key={l.code}>
