@@ -4,8 +4,19 @@ import { useEffect, useRef } from 'react'
 // Qaytgan ref yopilish hududini belgilaydigan elementga biriktiriladi —
 // shu element ichidagi bosishlar yopmaydi.
 //
-// `onClose` barqaror bo'lishi kerak (useCallback), aks holda effekt har
-// renderda qayta ishga tushadi va tinglovchilar keraksiz qo'shilib-olinadi.
+// Diqqat: panelni ochib-yopadigan tugma ham shu ref ichida bo'lishi kerak.
+// Aks holda tugmaning bosilishi "tashqariga bosish" hisoblanadi — chunki
+// `mousedown` `click`dan oldin ishlaydi, hook onClose ni tugmaning o'z
+// onClick i ishlashidan oldin chaqirib ulguradi va tugma qayta ochib
+// qo'yadi (yopib bo'lmaydi).
+//
+// `onClose` identifikatori o'zgarsa effekt qayta ishga tushadi —
+// tinglovchilar olinib, qaytadan qo'shiladi. Bu loyihada React Compiler
+// yoqilgan (vite.config.js), u komponent ichida yaratilgan funksiyalarni
+// avtomatik memoizatsiya qiladi, shuning uchun qo'lda `useCallback` yozish
+// shart emas. Prop orqali tashqaridan kelgan beqaror `onClose` esa har
+// renderda qayta ro'yxatdan o'tkazadi — buni useDismissable.test.jsx dagi
+// oxirgi test qoplaydi.
 export function useDismissable(open, onClose) {
   const ref = useRef(null)
 

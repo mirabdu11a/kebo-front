@@ -65,4 +65,27 @@ describe('useDismissable', () => {
 
     expect(onClose).not.toHaveBeenCalled()
   })
+
+  it('faqat onClose identifikatori o\'zgarganda tinglovchilar qayta ro\'yxatdan o\'tadi', () => {
+    const addSpy = vi.spyOn(document, 'addEventListener')
+    const removeSpy = vi.spyOn(document, 'removeEventListener')
+    const stableOnClose = vi.fn()
+    const { rerender } = render(<Probe open onClose={stableOnClose} />)
+
+    addSpy.mockClear()
+    removeSpy.mockClear()
+
+    // Barqaror onClose bilan qayta render — tinglovchilar tegilmaydi
+    rerender(<Probe open onClose={stableOnClose} />)
+    expect(addSpy).not.toHaveBeenCalled()
+    expect(removeSpy).not.toHaveBeenCalled()
+
+    // Beqaror (yangi) onClose bilan qayta render — tinglovchilar qayta ro'yxatdan o'tadi
+    rerender(<Probe open onClose={() => {}} />)
+    expect(addSpy).toHaveBeenCalled()
+    expect(removeSpy).toHaveBeenCalled()
+
+    addSpy.mockRestore()
+    removeSpy.mockRestore()
+  })
 })
