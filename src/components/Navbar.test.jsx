@@ -164,6 +164,26 @@ describe('Navbar hamburger menyusi', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
+  it('menyu klaviatura bilan ochilganda ham til dropdowni yopiladi', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole('button', { name: /Русский/i }))
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+
+    // Yuqoridagi sichqoncha testi `toggleMenu` dagi setLangOpen(false) ni
+    // aslida tekshirmaydi: `user.click` `mousedown` yuboradi, hamburger esa
+    // `langRef` tashqarisida, shuning uchun til dropdownini useDismissable
+    // baribir yopadi. Klaviatura yo'li `mousedown` yubormaydi — o'sha qatorni
+    // faqat shu test qo'riqlaydi.
+    const toggle = screen.getByRole('button', { name: 'Меню' })
+    toggle.focus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    expect(screen.getByTestId('nav-menu')).toHaveClass('nav-links--open')
+  })
+
   it('tugma qayta bosilganda yopiladi', async () => {
     const user = userEvent.setup()
     renderNavbar()

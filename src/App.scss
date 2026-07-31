@@ -196,6 +196,18 @@
   }
 }
 
+// Keng ko'rinishning eng tor uchi. 992px da `.container` ~968px kontent
+// beradi va o'zbekcha havolalar (eng uzun matnlar: "Kompaniya haqida",
+// "Bosh sahifa") 40px oraliq bilan sig'may, ikki qatorga o'ralib ketardi.
+// Brauzerda o'lchandi: 992-999px da o'raladi, 1000px dan boshlab toza.
+// Oraliqni qisqartirish 48px bo'shatadi — bu chegarani butunlay yopadi va
+// hamburger nuqtasini Bootstrap `lg` bilan bir joyda qoldiradi.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .Navbar .nav-body .nav-links{
+    gap: 24px;
+  }
+}
+
 // 575.98px — yuqoridagi bilan bir xil sabab: spec "<576px" deydi, ya'ni
 // aynan 576px da telefon raqami matni hali ko'rinishi kerak.
 @media (max-width: 575.98px) {
