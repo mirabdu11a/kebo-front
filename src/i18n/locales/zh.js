@@ -10,8 +10,8 @@ export default {
   heroProducts: '产品',
   heroContacts: '联系方式',
 // 🇨🇳 中文
-formAlert1: "您的消息已发送！",
-formAlert2: "发生错误，请重试。",
+  formAlert1: "您的消息已发送！",
+  formAlert2: "发生错误，请重试。",
   statProducts: '产品种类',
   statCategories: '产品类别',
   statPartners: '合作伙伴',
