@@ -285,4 +285,18 @@ describe('CatalogSection', () => {
     // qoldiradi, ikki tomon bir xil ishlashi kerak.
     await waitFor(() => expect(spy).toHaveBeenCalledWith({}))
   })
+
+  it('manfiy ?category qiymati ham "Hammasi" deb qabul qilinadi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    const spy = vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+
+    renderCatalog('/products?category=-1')
+
+    // "-1" — `Number()` bilan naiv tekshiruvni "tuzatib o'tadigan" qiymat:
+    // Number("-1") === -1, bu falsy EMAS, shuning uchun `Number(x) || null`
+    // uni haqiqiy kategoriya deb qabul qilib oladi. Faqat `/^\d+$/` shakli
+    // buni rad etadi — xuddi backenddagi `isdigit()` kabi (manfiy son
+    // isdigit() uchun ham false).
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({}))
+  })
 })
