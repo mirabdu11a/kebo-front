@@ -12,7 +12,10 @@ import CategoryImage from './CategoryImage'
 // saqlanadi, shuning uchun u QO'SHIMCHA element emas, faqat FALLBACK —
 // aks holda birinchi rasm galereyada ikki marta ko'rinardi.
 function toSources(images, cover) {
-  if (images && images.length > 0) return images.map((i) => mediaUrl(i.image))
+  // .filter(Boolean) — image maydoni bo'sh bo'lsa mediaUrl '' qaytaradi;
+  // filtrsiz shu '' <img src="">'ga aylanib joriy sahifani qayta so'raydi
+  // va key={src} to'qnashuvi (bir nechta '' bir xil key) xato beradi.
+  if (images?.length) return images.map((i) => mediaUrl(i.image)).filter(Boolean)
   const single = mediaUrl(cover)
   return single ? [single] : []
 }

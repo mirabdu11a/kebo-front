@@ -29,8 +29,9 @@ export default function CatalogSection() {
   const activeCategory = /^\d+$/.test(rawCategory ?? '') ? Number(rawCategory) : null
 
   const selectCategory = (id) => {
-    // `replace: false` — kategoriya almashtirish tarixga yozilsin, shunda
-    // "orqaga" oldingi filtrga qaytaradi.
+    // Ikkinchi argument (masalan { replace: true }) uzatilmagani uchun
+    // react-router standart bo'yicha tarixga yangi yozuv qo'shadi (push).
+    // Aynan shu — brauzerning "orqaga" tugmasi oldingi filtrga qaytarishi.
     setSearchParams(id === null ? {} : { category: String(id) })
   }
 

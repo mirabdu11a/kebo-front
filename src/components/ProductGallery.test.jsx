@@ -70,4 +70,21 @@ describe('ProductGallery', () => {
 
     expect(screen.getAllByRole('img')).toHaveLength(3) // 1 asosiy + 2 miniatyura
   })
+
+  it('images ichidagi bo\'sh (falsy) manzil filtrlanadi, <img src=""> chiqmaydi', () => {
+    render(
+      <ProductGallery
+        images={[IMAGES[0], { id: 3, image: null, order: 3 }]}
+        cover={null}
+        alt="Клей"
+        productId={7}
+      />
+    )
+
+    expect(screen.getByTestId('gallery-main')).toHaveAttribute('src', IMAGES[0].image)
+    // Bo'sh manzil chiqarib tashlangach, haqiqiy manba faqat bitta qoladi —
+    // demak tasma umuman chizilmasligi kerak (aks holda src="" filtrsiz
+    // qolib, ikkinchi "rasm" sifatida hisoblanardi).
+    expect(screen.queryByTestId('gallery-thumbs')).toBeNull()
+  })
 })
