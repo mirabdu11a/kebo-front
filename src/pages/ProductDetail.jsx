@@ -4,8 +4,7 @@ import { useApi } from '../hooks/useApi'
 import { fetchProduct } from '../api/endpoints'
 import { useLanguage } from '../context/LanguageContext'
 import { pickLocale } from '../utils/locale'
-import { mediaUrl } from '../api/client'
-import CategoryImage from '../components/CategoryImage'
+import ProductGallery from '../components/ProductGallery'
 
 // Uchala holat (loading/error/success) bir xil qobiqni ishlatadi, xuddi
 // Category.jsx dagidek — qobiqqa qilingan o'zgarish uch joyga alohida
@@ -56,13 +55,11 @@ export default function ProductDetail() {
       <h2 className='section-title'>{t('detailTitle')}</h2>
       <div className="row">
         <div className="col-md-6">
-          <CategoryImage
-            src={mediaUrl(data.image)}
+          <ProductGallery
+            images={data.images}
+            cover={data.image}
             alt={name}
-            id={data.id}
-            className="ProductDetail__placeholder"
-            imgClassName="ProductDetail__image"
-            testIdPrefix="detail-placeholder"
+            productId={data.id}
           />
         </div>
 

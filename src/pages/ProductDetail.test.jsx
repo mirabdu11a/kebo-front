@@ -102,4 +102,18 @@ describe('ProductDetail', () => {
     expect(screen.queryByRole('img')).toBeNull()
     expect(screen.getByTestId('detail-placeholder-7')).toBeInTheDocument()
   })
+
+  it('galereya rasmlarini ko\'rsatadi', async () => {
+    vi.spyOn(endpoints, 'fetchProduct').mockResolvedValue({
+      ...PRODUCT,
+      images: [
+        { id: 1, image: 'https://api.kebo-group.uz/media/products/a.png', order: 1 },
+        { id: 2, image: 'https://api.kebo-group.uz/media/products/b.png', order: 2 },
+      ],
+    })
+    renderDetail()
+
+    await waitFor(() => expect(screen.getByTestId('gallery-main')).toBeInTheDocument())
+    expect(screen.getByTestId('gallery-thumbs')).toBeInTheDocument()
+  })
 })
