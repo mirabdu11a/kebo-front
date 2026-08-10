@@ -14,7 +14,9 @@ export default {
   statCategories: 'Product categories',
   statPartners: 'Partners',
   statYears: 'Years of experience',
-
+// 🇬🇧 English
+formAlert1: "Your message has been sent!",
+formAlert2: "An error occurred, please try again.",
   aboutSectionTitle: 'About our company',
   aboutBrand: 'KEBO',
   aboutIntro: '“Kebo Uzbekistan” is a store specialising in construction chemicals, offering a wide range of quality materials.',

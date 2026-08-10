@@ -58,22 +58,22 @@ export default function InfoNumbers() {
       <div className="container">
         <div className="row">
 
-          <div className="col-md-3 info-block">
+          <div className="col-md-3 col-6 info-block">
             <CountUpNumber target="150+" />
             <p>{t('statProducts')}</p>
           </div>
 
-          <div className="col-md-3 info-block">
+          <div className="col-md-3 col-6 info-block">
             <CountUpNumber target="25+" />
             <p>{t('statCategories')}</p>
           </div>
 
-          <div className="col-md-3 info-block">
+          <div className="col-md-3 col-6 info-block">
             <CountUpNumber target="150+" />
             <p>{t('statPartners')}</p>
           </div>
 
-          <div className="col-md-3 info-block">
+          <div className="col-md-3 col-6 info-block">
             <CountUpNumber target="10+" />
             <p>{t('statYears')}</p>
           </div>

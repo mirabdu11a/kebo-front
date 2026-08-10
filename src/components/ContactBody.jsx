@@ -1,43 +1,138 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import site_seal from '../assets/site_seal.png'
+
+const TELEGRAM_BOT_TOKEN = '8964926819:AAEgFOb0khK-iy1xlRNNlcviyCcjX_6wH44'
+const TELEGRAM_CHAT_ID = '-1003677178863'
 
 export default function ContactBody() {
   const { t } = useTranslation()
+
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    message: '',
+  })
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    if (!form.name || !form.phone) {
+      setStatus('error')
+      return
+    }
+
+    setStatus('sending')
+
+    const text =
+      `📩 Yangi murojaat\n\n` +
+      `👤 Ism: ${form.name}\n` +
+      `📞 Telefon: ${form.phone}\n` +
+      `✉️ Email: ${form.email || '-'}\n` +
+      `💬 Xabar: ${form.message || '-'}`
+
+    try {
+      const res = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text,
+          }),
+        }
+      )
+
+      if (!res.ok) throw new Error('Telegram API error')
+
+      setStatus('success')
+      setForm({ name: '', phone: '', email: '', message: '' })
+    } catch (err) {
+      console.error(err)
+      setStatus('error')
+    }
+  }
+
   return (
     <section className='ContactBody'>
+      <img src={site_seal} alt="" className="ContactBody__pattern ContactBody__pattern--left" />
+      <img src={site_seal} alt="" className="ContactBody__pattern ContactBody__pattern--right" />
       <div className="container">
         <h2>{t('contactsTitle')}</h2>
         <div className="row">
           <div className="col-md-7">
-            <form action="">
+            <form onSubmit={handleSubmit}>
               <div className="row">
 
                 <h3>{t('contactFormTitle')}</h3>
 
                 <div className="col-md-6 input-block">
                   <p>{t('contactName')}</p>
-                  <input type="text"  placeholder={t('contactNamePlaceholder')}/>
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder={t('contactNamePlaceholder')}
+                    required
+                  />
                 </div>
 
                 <div className="col-md-6 input-block">
                   <p>{t('contactPhone')}</p>
-                  <input type="text"  placeholder={t('contactPhonePlaceholder')}/>
+                  <input
+                    type="text"
+                    name="phone"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder={t('contactPhonePlaceholder')}
+                    required
+                  />
                 </div>
 
                 <div className="col-md-12 input-block">
                   <p>{t('contactEmailLabel')}</p>
-                  <input type="text"  placeholder={t('contactEmailPlaceholder')}/>
+                  <input
+                    type="text"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder={t('contactEmailPlaceholder')}
+                  />
                 </div>
 
                 <div className="col-md-12 input-block">
                   <p>{t('contactMessage')}</p>
-                  <textarea name="" id="" placeholder={t('contactMessagePlaceholder')}></textarea>
+                  <textarea
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder={t('contactMessagePlaceholder')}
+                  ></textarea>
                 </div>
 
                 <div className="col-12">
-                  <button type='submit'>
-                     {t('contactSubmit')}
+                  <button type='submit' disabled={status === 'sending'}>
+                    {status === 'sending' ? '...' : t('contactSubmit')}
                   </button>
+                  {status === 'success' && (
+                    <p style={{ color: 'green', marginTop: 8 }}>
+                      {t('formAlert1')}
+                    </p>
+                  )}
+                  {status === 'error' && (
+                    <p style={{ color: 'red', marginTop: 8 }}>
+                      {t('formAlert2')}
+                    </p>
+                  )}
                 </div>
               </div>
             </form>
@@ -46,7 +141,6 @@ export default function ContactBody() {
             <div className="info-blocks__card">
               <h3>{t('contactAddressTitle')} </h3>
               <p>{t('contactAddress')}</p>
-
             </div>
 
             <div className="info-blocks__card">

@@ -6,6 +6,8 @@ import Contact from './pages/Contact'
 import Products from './pages/Products'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import YandexMap from './components/YandexMap'
+import CallButton from './components/CallButton'
 
 
 function App() {

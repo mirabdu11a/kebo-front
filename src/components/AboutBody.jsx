@@ -11,7 +11,7 @@ export default function AboutBody() {
   return (
     <section className='AboutBody'>
       <div className="container">
-        <div className="row">
+        <div className="row reverse">
           <div className="col-md-6">
             <h3>{t('aboutBrand')}</h3>
             <p>{t('aboutIntro')}</p>
@@ -35,7 +35,7 @@ export default function AboutBody() {
 
         </div>
 
-        <div className="row">
+        <div className="row reverse">
           <div className="col-md-6">
             <h3>{t('aboutGeoTitle')}</h3>
             <p>{t('aboutGeoText')}</p>
@@ -59,7 +59,7 @@ export default function AboutBody() {
 
         </div>
 
-        <div className="row">
+        <div className="row reverse">
           <div className="col-md-6">
             <h3>{t('aboutTeamTitle')}</h3>
             <p>{t('aboutTeamText')}</p>

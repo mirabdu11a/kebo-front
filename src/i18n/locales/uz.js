@@ -71,4 +71,7 @@ export default {
 
   stateLoading: 'Yuklanmoqda...',
   stateError: 'Ma\'lumotlarni yuklab bo\'lmadi. Keyinroq urinib ko\'ring.',
+
+  formAlert1 : "Xabaringiz yuborildi!",
+  formAlert2 : "Xatolik yuz berdi, qayta urinib ko'ring.",
 }

@@ -68,7 +68,9 @@ export default function Category() {
               <div className="category-card__image">
                 <CategoryImage src={mediaUrl(item.image)} alt={name} id={item.id} />
               </div>
-              <p className="category-card__title">{name}</p>
+              <div className="card-body">
+                <p className="category-card__title">{name}</p>
+              </div>
             </div>
           )
         })}

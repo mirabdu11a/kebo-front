@@ -1,35 +1,47 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import avatar from '../assets/avatar.png'
+import avatar from '../assets/avatar.jpg'
 
 const reviewsData = [
   {
     id: 1,
-    name: 'Paul Ramirez',
-    username: '@paul_ramirez',
+    name: 'Bekzod Yusupov',
+    username: '@bekzod_yusupov',
     rating: 4.9,
     avatar: avatar,
+    text: 'Montaj penasini derazalarni o\'rnatishda ishlatdik. Kengayishi bir tekis, teshiklarni to\'liq to\'ldiradi va qotgandan keyin mustahkam bo\'lib qoladi. Narxi ham juda maqbul.',
   },
   {
     id: 2,
-    name: 'Paul Ramirez',
-    username: '@paul_ramirez',
-    rating: 4.9,
+    name: 'Nodira Karimova',
+    username: '@nodira_karimova',
+    rating: 5.0,
     avatar: avatar,
+    text: 'Hammom uchun silikon germetik oldim, namlikka juda chidamli ekan. Bir necha oy o\'tsa ham qorayish yoki ajralish yo\'q. Endi faqat shu brendni tavsiya qilaman.',
   },
   {
     id: 3,
-    name: 'Paul Ramirez',
-    username: '@paul_ramirez',
-    rating: 4.9,
+    name: 'Jasur Tojiboyev',
+    username: '@jasur_tojiboyev',
+    rating: 4.8,
     avatar: avatar,
+    text: 'Qurilish brigadamiz bir necha loyihada KEBO mahsulotlaridan foydalandi. Ishlatish qulay, tez qotadi va sifat barqaror — har safar bir xil natija.',
   },
   {
     id: 4,
-    name: 'Paul Ramirez',
-    username: '@paul_ramirez',
+    name: 'Dilnoza Ergasheva',
+    username: '@dilnoza_ergasheva',
+    rating: 4.7,
+    avatar: avatar,
+    text: 'Oshxonada plitka choklarini yopish uchun ishlatdim. Rangi vaqt o\'tishi bilan o\'zgarmadi, harorat farqiga ham chidamli chiqdi. Rozi bo\'ldim.',
+  },
+  {
+    id: 5,
+    name: 'Sardor Nabiyev',
+    username: '@sardor_nabiyev',
     rating: 4.9,
     avatar: avatar,
+    text: 'Fasad ishlarida sinab ko\'rdik — sovuqda ham, issiqda ham ishlash sifati o\'zgarmadi. Yopishqoqligi kuchli, uzoq muddat xizmat qiladi degan fikrdamiz.',
   },
 ]
 
@@ -102,7 +114,7 @@ export default function Reviews() {
                       {review.rating} <span className="star">★</span>
                     </div>
                   </div>
-                  <p className="review-card__text">{t('reviewText')}</p>
+                  <p className="review-card__text">{review.text}</p>
                 </div>
               ))}
             </div>
