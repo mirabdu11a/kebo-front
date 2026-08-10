@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import { fetchCategories } from '../api/endpoints'
 import { useLanguage } from '../context/LanguageContext'
@@ -64,14 +65,18 @@ export default function Category() {
         {data.map((item) => {
           const name = pickLocale(item, language, 'name')
           return (
-            <div className="category-card" key={item.id}>
+            <Link
+              className="category-card"
+              key={item.id}
+              to={`/products?category=${item.id}`}
+            >
               <div className="category-card__image">
                 <CategoryImage src={mediaUrl(item.image)} alt={name} id={item.id} />
               </div>
               <div className="card-body">
                 <p className="category-card__title">{name}</p>
               </div>
-            </div>
+            </Link>
           )
         })}
       </div>

@@ -677,6 +677,9 @@
   }
 
   .category-card {
+    // Karta endi <a> — standart havola ko'rinishi bosiladi
+    text-decoration: none;
+    color: inherit;
     display: flex;
     padding: 20px;
     flex-direction: column;
