@@ -552,6 +552,26 @@
 .ProductDetail{
   padding: 60px 0;
 
+  &__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+  }
+
+  &__placeholder {
+    @extend %media-tile-placeholder;
+  }
+
+  // Yuklanish paytida sahifa balandligi taxminan saqlanadi — ma'lumot
+  // kelganda kontent "sakramaydi".
+  &__skeleton {
+    height: 320px;
+    border-radius: 12px;
+    background: #eceef1;
+  }
+
   .row{
     align-items: center;
     .model{
