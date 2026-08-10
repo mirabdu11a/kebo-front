@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import { fetchCategories, fetchProducts, fetchUrl } from '../api/endpoints'
 import { useLanguage } from '../context/LanguageContext'
@@ -127,7 +128,7 @@ export default function CatalogSection() {
                   {items.map((p) => {
                     const name = pickLocale(p, language, 'name')
                     return (
-                      <div className="ProductCard" key={p.id}>
+                      <Link className="ProductCard" key={p.id} to={`/products/${p.id}`}>
                         <div className="ProductCard__imageWrap">
                           <span className="ProductCard__badge">{p.code}</span>
                           <CategoryImage
@@ -140,7 +141,7 @@ export default function CatalogSection() {
                           />
                         </div>
                         <p className="ProductCard__title">{name}</p>
-                      </div>
+                      </Link>
                     )
                   })}
                 </div>

@@ -876,6 +876,9 @@
     margin-bottom: 24px;
   }
   .product-card{
+    text-decoration: none;
+    color: inherit;
+    display: block;
     padding: 16px;
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.94);
@@ -1564,6 +1567,10 @@ $text-muted: #6b7280;
 }
 
 .ProductCard {
+  // Karta endi <a> — brauzerning standart havola ko'rinishini bosamiz,
+  // aks holda sarlavha ko'k va tagchizilgan bo'lib chiqadi.
+  text-decoration: none;
+  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: stretch;

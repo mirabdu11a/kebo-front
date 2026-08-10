@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { LanguageProvider } from '../context/LanguageContext'
 import CatalogSection from './CatalogSection'
 import * as endpoints from '../api/endpoints'
@@ -46,7 +47,13 @@ const pageBFirst = {
 }
 
 const renderCatalog = () =>
-  render(<LanguageProvider><CatalogSection /></LanguageProvider>)
+  render(
+    <MemoryRouter>
+      <LanguageProvider>
+        <CatalogSection />
+      </LanguageProvider>
+    </MemoryRouter>
+  )
 
 beforeEach(() => { localStorage.clear(); vi.restoreAllMocks() })
 
@@ -226,5 +233,17 @@ describe('CatalogSection', () => {
     // Birinchi sahifa saqlanib qoladi, tugma qayta urinish uchun yoqilgan
     expect(screen.getByText('Санитарный силикон')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Показать больше' })).toBeEnabled()
+  })
+
+  it('mahsulot kartasi detal sahifasiga havola qiladi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+
+    renderCatalog()
+
+    await waitFor(() =>
+      expect(screen.getByText('Санитарный силикон')).toBeInTheDocument())
+    expect(screen.getByRole('link', { name: /Санитарный силикон/ }))
+      .toHaveAttribute('href', '/products/1')
   })
 })
