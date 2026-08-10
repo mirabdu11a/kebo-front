@@ -46,9 +46,9 @@ const pageBFirst = {
   }],
 }
 
-const renderCatalog = () =>
+const renderCatalog = (initialUrl = '/products') =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[initialUrl]}>
       <LanguageProvider>
         <CatalogSection />
       </LanguageProvider>
@@ -245,5 +245,44 @@ describe('CatalogSection', () => {
       expect(screen.getByText('Санитарный силикон')).toBeInTheDocument())
     expect(screen.getByRole('link', { name: /Санитарный силикон/ }))
       .toHaveAttribute('href', '/products/1')
+  })
+
+  it('URL dagi ?category bilan ochilganda o\'sha filtr bilan so\'raydi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    const spy = vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(pageBFirst)
+
+    renderCatalog('/products?category=2')
+
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({ category: 2 }))
+    // `spy` chaqiruvni so'rov yuborilgan zahoti qayd qiladi — javob hali
+    // holatga yozilmagan bo'lishi mumkin, shuning uchun DOM tekshiruvi ham
+    // waitFor ichida (fayldagi boshqa shunga o'xshash testlar kabi).
+    await waitFor(() =>
+      expect(screen.getByText('Товар категории B')).toBeInTheDocument())
+  })
+
+  it('sidebar tugmasi bosilganda URL yangilanadi', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+
+    renderCatalog()
+    await waitFor(() => expect(screen.getByText('Герметики')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: 'Герметики' }))
+
+    await waitFor(() =>
+      expect(endpoints.fetchProducts).toHaveBeenCalledWith({ category: 2 }))
+  })
+
+  it('yaroqsiz ?category qiymati "Hammasi" deb qabul qilinadi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    const spy = vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue(page1)
+
+    renderCatalog('/products?category=abc')
+
+    // Filtrsiz so'rov — backend ham raqam bo'lmagan qiymatni e'tiborsiz
+    // qoldiradi, ikki tomon bir xil ishlashi kerak.
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({}))
   })
 })

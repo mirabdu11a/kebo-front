@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import { fetchCategories, fetchProducts, fetchUrl } from '../api/endpoints'
 import { useLanguage } from '../context/LanguageContext'
@@ -18,7 +18,22 @@ export default function CatalogSection() {
   const { t } = useTranslation()
   const { language } = useLanguage()
 
-  const [activeCategory, setActiveCategory] = useState(null) // null = "Hammasi"
+  // Filtr lokal state emas, URL da yashaydi: havola ulashsa bo'ladi,
+  // sahifa yangilanganda saqlanadi va "orqaga" tugmasi to'g'ri ishlaydi.
+  // Bosh sahifadagi kategoriya kartalari ham shu manzilga havola qiladi.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const rawCategory = searchParams.get('category')
+  // Yaroqsiz qiymat ("abc", "-1") -> null, ya'ni "Hammasi". Backend ham
+  // raqam bo'lmagan qiymatni e'tiborsiz qoldiradi (views/product.py:
+  // `category_id.isdigit()`), shuning uchun ikki tomon bir xil ishlaydi.
+  const activeCategory = /^\d+$/.test(rawCategory ?? '') ? Number(rawCategory) : null
+
+  const selectCategory = (id) => {
+    // `replace: false` — kategoriya almashtirish tarixga yozilsin, shunda
+    // "orqaga" oldingi filtrga qaytaradi.
+    setSearchParams(id === null ? {} : { category: String(id) })
+  }
+
   const [items, setItems] = useState([])
   const [next, setNext] = useState(null)
   const [loadingMore, setLoadingMore] = useState(false)
@@ -85,7 +100,7 @@ export default function CatalogSection() {
                 'CatalogSection__categoryBtn' +
                 (activeCategory === null ? ' CatalogSection__categoryBtn--active' : '')
               }
-              onClick={() => setActiveCategory(null)}
+              onClick={() => selectCategory(null)}
             >
               {t('catalogAll')}
             </button>
@@ -106,7 +121,7 @@ export default function CatalogSection() {
                       'CatalogSection__categoryBtn' +
                       (activeCategory === c.id ? ' CatalogSection__categoryBtn--active' : '')
                     }
-                    onClick={() => setActiveCategory(c.id)}
+                    onClick={() => selectCategory(c.id)}
                   >
                     {pickLocale(c, language, 'name')}
                   </button>
