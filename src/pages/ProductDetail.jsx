@@ -55,7 +55,18 @@ export default function ProductDetail() {
       <h2 className='section-title'>{t('detailTitle')}</h2>
       <div className="row">
         <div className="col-md-6">
+          {/* Marshrut faqat :id ni o'zgartiradi, sahifa o'zi qayta
+              o'rnatilmaydi. Hozircha buning ahamiyati yo'q: useApi effekt
+              ichida loading'ni true'ga o'tkazadi, shu paytda yuqoridagi
+              erta `if (loading) return` skeletonni qaytarib ProductGallery
+              ni allaqachon butunlay uzadi — activeIndex shu unmount bilan
+              o'zi tozalanadi. key={data.id} bu qayta o'rnatishni aniq
+              shartga aylantiradi: endi u ProductDetail loading holatini
+              qanday render qilishiga (implicit yon ta'sirga) emas, shu
+              key'ga bog'liq — kelajakda loading gate olib tashlansa ham
+              galereya to'g'riligi buzilmaydi. */}
           <ProductGallery
+            key={data.id}
             images={data.images}
             cover={data.image}
             alt={name}

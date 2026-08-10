@@ -33,9 +33,14 @@ export default function ProductGallery({ images, cover, alt, productId }) {
     )
   }
 
-  // Himoya: mahsulot almashsa activeIndex eski ro'yxatdan qolib ketishi
-  // mumkin. Ro'yxat chegarasidan chiqqan indeks <img src={undefined}>
-  // berardi, shuning uchun 0 ga tushamiz.
+  // Bu boshqa holatni himoya qiladi — mahsulot almashishga aloqasi yo'q.
+  // sources har doim shu komponent ichida qayta hisoblanadi (masalan
+  // props o'zgarganda, lekin komponent qayta yaratilmasa), shuning uchun
+  // activeIndex joriy ro'yxat uzunligidan katta bo'lib qolishi mumkin —
+  // tekshiruv bo'lmasa shu holatda <img src={undefined}> chiqardi.
+  // Mahsulot almashganda ProductGallery'ning butunlay qayta yaratilishi
+  // (demak activeIndex'ning 0'ga tushishi) ProductDetail'dagi
+  // key={data.id} zimmasida, bu yerda emas.
   const safeIndex = activeIndex < sources.length ? activeIndex : 0
 
   return (

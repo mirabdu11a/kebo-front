@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { LanguageProvider } from '../context/LanguageContext'
 import ProductDetail from './ProductDetail'
 import * as endpoints from '../api/endpoints'
@@ -26,6 +27,21 @@ const renderDetail = (id = '7') =>
       </LanguageProvider>
     </MemoryRouter>
   )
+
+// Haqiqiy ilovada foydalanuvchi mahsulotlar orasida shu marshrut (`Route
+// path="/products/:id"`) doirasida o'tadi — react-router element'ni QAYTA
+// O'RNATMAYDI, faqat useParams natijasini yangilaydi. Sahifada o'zi
+// navigatsiya elementi yo'q, shuning uchun test uchun shu yordamchi kerak:
+// u regressiyani (activeIndex eski mahsulotdan qolib ketishi) haqiqiy
+// sharoitda — sahifa qayta o'rnatilmasdan — sinaydi.
+function GoToProduct({ id }) {
+  const navigate = useNavigate()
+  return (
+    <button data-testid={`go-to-${id}`} onClick={() => navigate(`/products/${id}`)}>
+      {`go-to-${id}`}
+    </button>
+  )
+}
 
 beforeEach(() => { localStorage.clear(); vi.restoreAllMocks() })
 
@@ -115,5 +131,63 @@ describe('ProductDetail', () => {
 
     await waitFor(() => expect(screen.getByTestId('gallery-main')).toBeInTheDocument())
     expect(screen.getByTestId('gallery-thumbs')).toBeInTheDocument()
+  })
+
+  it('mahsulot almashganda faol miniatyura eskisidan qolib ketmaydi', async () => {
+    // Bu testning maqsadi — foydalanuvchiga ko'rinadigan natijani mixlab
+    // qo'yish: mahsulotlar orasida o'tganda galereya yangi mahsulotning
+    // BIRINCHI rasmidan boshlanishi kerak, eskisida tanlangan indeksdan
+    // emas. Hozircha bu natijani useApi loading holatiga o'tganda
+    // ProductDetail'ning erta skeleton return'i ta'minlaydi — u
+    // ProductGallery'ni butunlay uzadi; key={data.id} shunga qo'shimcha
+    // aniq kafolat. Test ataylab qaysi mexanizm natijani beryapti, shuni
+    // ajratmaydi — faqat natijaning o'zini tekshiradi.
+    const PRODUCT_A = {
+      ...PRODUCT,
+      id: 7,
+      images: [
+        { id: 1, image: 'https://api.kebo-group.uz/media/products/a1.png', order: 1 },
+        { id: 2, image: 'https://api.kebo-group.uz/media/products/a2.png', order: 2 },
+      ],
+    }
+    const PRODUCT_B = {
+      ...PRODUCT,
+      id: 8,
+      images: [
+        { id: 3, image: 'https://api.kebo-group.uz/media/products/b1.png', order: 1 },
+        { id: 4, image: 'https://api.kebo-group.uz/media/products/b2.png', order: 2 },
+      ],
+    }
+    vi.spyOn(endpoints, 'fetchProduct').mockImplementation((id) =>
+      Promise.resolve(id === '7' ? PRODUCT_A : PRODUCT_B)
+    )
+
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/products/7']}>
+        <LanguageProvider>
+          <GoToProduct id={8} />
+          <Routes>
+            <Route path="/products/:id" element={<ProductDetail />} />
+          </Routes>
+        </LanguageProvider>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => expect(screen.getByTestId('gallery-main'))
+      .toHaveAttribute('src', PRODUCT_A.images[0].image))
+
+    // A mahsulotida birinchi (0-indeksli) emas, ikkinchi rasmni tanlaymiz
+    await user.click(screen.getByTestId('gallery-thumb-1'))
+    expect(screen.getByTestId('gallery-main')).toHaveAttribute('src', PRODUCT_A.images[1].image)
+
+    // Boshqa mahsulotga o'tamiz — shu marshrut ichida, sahifa qayta
+    // o'rnatilmaydi
+    await user.click(screen.getByTestId('go-to-8'))
+
+    // B mahsulotining BIRINCHI rasmi ko'rinishi kerak, A'da tanlangan
+    // 1-indeks emas
+    await waitFor(() => expect(screen.getByTestId('gallery-main'))
+      .toHaveAttribute('src', PRODUCT_B.images[0].image))
   })
 })
