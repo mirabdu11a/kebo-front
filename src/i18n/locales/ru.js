@@ -44,6 +44,9 @@ export default {
   catalogAll: 'Все',
   catalogShowMore: 'Показать больше',
   catalogEmpty: 'Товары появятся здесь в ближайшее время.',
+  detailTitle: 'О товаре',
+  detailModel: 'МОДЕЛЬ:',
+  detailNotFound: 'Товар не найден.',
 
   // AdviceSection
   adviceTitle: 'Области применения',

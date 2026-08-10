@@ -36,6 +36,9 @@ export default {
   catalogAll: '全部',
   catalogShowMore: '显示更多',
   catalogEmpty: '产品即将在此展示。',
+  detailTitle: '产品详情',
+  detailModel: '型号：',
+  detailNotFound: '未找到该产品。',
 
   adviceTitle: '应用领域',
   adviceTile: '瓷砖施工',
