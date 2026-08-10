@@ -9,6 +9,7 @@ import Footer from './components/Footer'
 import YandexMap from './components/YandexMap'
 import CallButton from './components/CallButton'
 import ScrollToTop from './components/ScrollToTop'
+import ProductDetail from './pages/ProductDetail'
 
 
 function App() {
@@ -23,6 +24,8 @@ function App() {
         <Route path='/about' element={<About />} />
         <Route path='/products' element={<Products/>} />
         <Route path='/contact' element={<Contact />} />
+        <Route path='/products-detail' element={<ProductDetail />} />
+
       </Routes>
       <Footer/>
     </>

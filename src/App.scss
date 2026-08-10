@@ -549,6 +549,61 @@
   }
 }
 
+.ProductDetail{
+  padding: 60px 0;
+
+  .row{
+    align-items: center;
+    .model{
+      color: var(--brd-color, #143D60);
+      font-family: Montserrat;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+      margin-bottom: 15px;
+      span{
+        margin-right: 16px;
+        color: var(--brd-color-gold, #EED791);
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+      }
+    }
+
+    .name{
+      color: var(--brd-color, #143D60);
+      font-size: 28px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+      margin-bottom: 8px;
+    }
+
+    .professional{
+      display: inline-block;
+      background: var(--brd-color, #143D60);
+      padding: 8px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      color: var(--brd-white, #FFF);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    .description{
+      color: var(--brd-color, #143D60);
+        font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px; /* 150% */
+    }
+  }
+}
 
 
 .Category {
@@ -904,8 +959,8 @@
     }
 
     &__track {
-      display: grid;
-      grid-auto-flow: column;
+      // display: grid;
+      // grid-auto-flow: column;
       transition: transform 0.4s ease;
       gap: 5px;
     }

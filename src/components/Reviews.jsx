@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import avatar from '../assets/avatar.jpg'
+
+const GAP = 5 // reviews-slider__track gap bilan bir xil bo'lishi kerak (scss)
 
 const reviewsData = [
   {
@@ -49,23 +51,37 @@ export default function Reviews() {
   const { t } = useTranslation()
   const [itemsPerView, setItemsPerView] = useState(3)
   const [currentIndex, setCurrentIndex] = useState(0)
-  const trackRef = useRef(null)
+  const [containerWidth, setContainerWidth] = useState(0)
+  const viewportRef = useRef(null)
+
+  const updateItemsPerView = useCallback(() => {
+    if (window.innerWidth <= 576) {
+      setItemsPerView(1)
+    } else if (window.innerWidth <= 992) {
+      setItemsPerView(2)
+    } else {
+      setItemsPerView(3)
+    }
+  }, [])
+
+  const measure = useCallback(() => {
+    if (viewportRef.current) {
+      setContainerWidth(viewportRef.current.offsetWidth)
+    }
+  }, [])
 
   useEffect(() => {
-    const updateItemsPerView = () => {
-      if (window.innerWidth <= 576) {
-        setItemsPerView(1)
-      } else if (window.innerWidth <= 992) {
-        setItemsPerView(2)
-      } else {
-        setItemsPerView(3)
-      }
+    updateItemsPerView()
+    measure()
+
+    const handleResize = () => {
+      updateItemsPerView()
+      measure()
     }
 
-    updateItemsPerView()
-    window.addEventListener('resize', updateItemsPerView)
-    return () => window.removeEventListener('resize', updateItemsPerView)
-  }, [])
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [updateItemsPerView, measure])
 
   const maxIndex = Math.max(reviewsData.length - itemsPerView, 0)
 
@@ -83,7 +99,12 @@ export default function Reviews() {
     setCurrentIndex((prev) => Math.min(prev + 1, maxIndex))
   }
 
-  const translateValue = (100 / itemsPerView) * currentIndex
+  const cardWidth =
+    containerWidth > 0
+      ? (containerWidth - GAP * (itemsPerView - 1)) / itemsPerView
+      : 0
+
+  const translateX = currentIndex * (cardWidth + GAP)
 
   return (
     <section className='Reviews'>
@@ -93,17 +114,24 @@ export default function Reviews() {
         </h2>
 
         <div className="reviews-slider">
-          <div className="reviews-slider__viewport">
+          <div className="reviews-slider__viewport" ref={viewportRef}>
             <div
               className="reviews-slider__track"
-              ref={trackRef}
               style={{
-                transform: `translateX(-${translateValue}%)`,
-                gridTemplateColumns: `repeat(${reviewsData.length}, ${100 / itemsPerView}%)`
+                display: 'flex',
+                gap: `${GAP}px`,
+                transform: `translateX(-${translateX}px)`,
               }}
             >
               {reviewsData.map((review) => (
-                <div className="review-card" key={review.id}>
+                <div
+                  className="review-card"
+                  key={review.id}
+                  style={{
+                    flex: `0 0 ${cardWidth}px`,
+                    width: `${cardWidth}px`,
+                  }}
+                >
                   <div className="review-card__header">
                     <img src={review.avatar} alt={review.name} className="review-card__avatar" />
                     <div className="review-card__info">
