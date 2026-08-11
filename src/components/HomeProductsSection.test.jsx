@@ -108,4 +108,22 @@ describe('HomeProductsSection', () => {
 
     expect(screen.getByRole('img')).toHaveClass('product-img__image')
   })
+
+  it('mahsulot kartasi detal sahifasiga havola qiladi', async () => {
+    vi.spyOn(endpoints, 'fetchProducts').mockResolvedValue({
+      count: 10, next: null, previous: null, results: TEN_PRODUCTS,
+    })
+    renderSection()
+
+    await waitFor(() => expect(screen.getByText('Продукт 1')).toBeInTheDocument())
+    // `$` anchori himoya uchun: TEN_PRODUCTS ichida "Продукт 10" ham bor.
+    // Hozir HOME_LIMIT=8 uni kesib tashlaydi, lekin limit oshirilsa
+    // anchorsiz regex ikkala elementga mos kelib, getByRole "bir nechta
+    // element topildi" bilan yiqilardi. Havolaning accessible name'i
+    // rasmsiz mahsulotda CategoryImage plashkasi (nomning birinchi harfi),
+    // kod va nomdan yig'iladi ("П КВ-100 Продукт 1") — shuning uchun
+    // anchor faqat oxiriga qo'yiladi, boshiga emas.
+    expect(screen.getByRole('link', { name: /Продукт 1$/ }))
+      .toHaveAttribute('href', '/products/1')
+  })
 })

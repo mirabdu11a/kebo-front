@@ -34,6 +34,9 @@ export default {
   catalogAll: 'Hammasi',
   catalogShowMore: 'Ko\'proq ko\'rsatish',
   catalogEmpty: 'Mahsulotlar tez orada shu yerda paydo bo\'ladi.',
+  detailTitle: 'Mahsulot haqida',
+  detailModel: 'MODEL:',
+  detailNotFound: 'Mahsulot topilmadi.',
 
   adviceTitle: 'Qo\'llash sohalari',
   adviceTile: 'Plitka uchun',

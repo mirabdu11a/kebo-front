@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { LanguageProvider } from '../context/LanguageContext'
 import Category from './Category'
 import * as endpoints from '../api/endpoints'
@@ -12,7 +13,13 @@ const CATEGORIES = [
 ]
 
 const renderCategory = () =>
-  render(<LanguageProvider><Category /></LanguageProvider>)
+  render(
+    <MemoryRouter>
+      <LanguageProvider>
+        <Category />
+      </LanguageProvider>
+    </MemoryRouter>
+  )
 
 beforeEach(() => { localStorage.clear(); vi.restoreAllMocks() })
 
@@ -67,5 +74,17 @@ describe('Category', () => {
     const { container } = renderCategory()
 
     await waitFor(() => expect(container.querySelector('.Category')).toBeNull())
+  })
+
+  it('karta filtrlangan katalogga havola qiladi', async () => {
+    vi.spyOn(endpoints, 'fetchCategories').mockResolvedValue(CATEGORIES)
+    renderCategory()
+
+    await waitFor(() => expect(screen.getByText('Силиконы')).toBeInTheDocument())
+
+    expect(screen.getByRole('link', { name: /Силиконы/ }))
+      .toHaveAttribute('href', '/products?category=1')
+    expect(screen.getByRole('link', { name: /Герметики/ }))
+      .toHaveAttribute('href', '/products?category=2')
   })
 })
