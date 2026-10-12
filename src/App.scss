@@ -552,6 +552,61 @@
 .ProductDetail{
   padding: 60px 0;
 
+  &__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  // Miniatyura <button> — klaviatura bilan ham tanlansin. Brauzerning
+  // standart tugma ko'rinishi olib tashlanadi, lekin :focus-visible
+  // qoldiriladi (a11y).
+  &__thumb {
+    width: 72px;
+    aspect-ratio: 1 / 1;
+    padding: 4px;
+    border: 2px solid #eceef1;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &--active {
+      border-color: var(--brd-color, #143D60);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+  }
+
+  &__placeholder {
+    @extend %media-tile-placeholder;
+  }
+
+  // Yuklanish paytida sahifa balandligi taxminan saqlanadi — ma'lumot
+  // kelganda kontent "sakramaydi".
+  &__skeleton {
+    height: 320px;
+    border-radius: 12px;
+    background: #eceef1;
+  }
+
   .row{
     align-items: center;
     .model{
@@ -622,6 +677,9 @@
   }
 
   .category-card {
+    // Karta endi <a> — standart havola ko'rinishi bosiladi
+    text-decoration: none;
+    color: inherit;
     display: flex;
     padding: 20px;
     flex-direction: column;
@@ -821,6 +879,9 @@
     margin-bottom: 24px;
   }
   .product-card{
+    text-decoration: none;
+    color: inherit;
+    display: block;
     padding: 16px;
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.94);
@@ -1509,6 +1570,10 @@ $text-muted: #6b7280;
 }
 
 .ProductCard {
+  // Karta endi <a> — brauzerning standart havola ko'rinishini bosamiz,
+  // aks holda sarlavha ko'k va tagchizilgan bo'lib chiqadi.
+  text-decoration: none;
+  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: stretch;

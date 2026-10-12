@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import { fetchProducts } from '../api/endpoints'
 import { useLanguage } from '../context/LanguageContext'
@@ -28,7 +28,7 @@ export default function HomeProductsSection() {
             const name = pickLocale(p, language, 'name')
             return (
               <div className="col-md-3 block" key={p.id}>
-                <div className="product-card">
+                <Link className="product-card" to={`/products/${p.id}`}>
                   <div className="product-img">
                     <CategoryImage
                       src={mediaUrl(p.image)}
@@ -41,7 +41,7 @@ export default function HomeProductsSection() {
                     <div className='model'>{p.code}</div>
                   </div>
                   <h3>{name}</h3>
-                </div>
+                </Link>
               </div>
             )
           })}

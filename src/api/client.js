@@ -10,7 +10,13 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.kebo-group.uz'
 export async function request(url) {
   const res = await fetch(url)
   if (!res.ok) {
-    throw new Error(`API ${url} so'rovi ${res.status} bilan tugadi`)
+    // Status xato obyektiga ilinadi, chunki chaqiruvchi (detal sahifasi)
+    // 404 ni 500 dan farqlashi kerak. Xabar matnini parse qilish mo'rt
+    // bo'lardi. Mavjud chaqiruvchilar bu maydonni o'qimaydi — ular uchun
+    // hech narsa o'zgarmaydi.
+    const error = new Error(`API ${url} so'rovi ${res.status} bilan tugadi`)
+    error.status = res.status
+    throw error
   }
   return res.json()
 }

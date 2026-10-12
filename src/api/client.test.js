@@ -29,6 +29,16 @@ describe('apiGet', () => {
     await expect(apiGet('/api/product/')).rejects.toThrow('500')
   })
 
+  it('xato obyektiga status maydonini ilinadi', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false, status: 404, json: async () => ({}),
+    }))
+
+    // Detal sahifasi 404 ni "topilmadi" deb, qolganini "xato" deb
+    // ko'rsatadi — shuning uchun status matnda emas, maydonda kerak.
+    await expect(apiGet('/api/product/999/')).rejects.toMatchObject({ status: 404 })
+  })
+
   it('tarmoq xatosini yutmaydi', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('tarmoq yo\'q')))
 
